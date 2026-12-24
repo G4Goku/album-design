@@ -10,7 +10,7 @@ const slots = l => l.layers.reduce((n, x) => n + (x.kind === 'photo' ? 1 : x.kin
 const texts = l => l.layers.filter(x => x.kind === 'text').length;
 function build(l, ids = [], txt = []) { let i = 0, t = 0;
   const layers = structuredClone(l.layers).map(x => { if (x.kind === 'photo') { x.slot = i + 1; if (ids[i]) x.id = ids[i]; i++; } if (x.kind === 'grid') { const n = slots({ layers: [x] }); x.slot = i + 1; x.ids = ids.slice(i, i + n); i += n; } if (x.kind === 'text' && txt[t++]) x.text = txt[t - 1]; return x; });
-  return { type: l.type || 'spread', layout: l.name, group: l.group, ...(l.bg ? { bg: l.bg } : {}), layers }; }
+  return { type: l.type || 'spread', layout: l.name, group: l.group, ...(l.tags ? { tags: l.tags } : {}), ...(l.bg ? { bg: l.bg } : {}), layers }; }
 const cmd = a._[0];
 if (cmd === 'list') { for (const l of all) if ((!a.photos || slots(l) === +a.photos) && (!a.group || l.group === a.group)) console.log(`${l.group.padEnd(11)} ${l.name.padEnd(22)} ${String(slots(l)).padStart(2)} photos  ${texts(l)} text  ${l.use}`); }
 else if (cmd === 'use') { const l = all.find(x => x.name === a._[1]); if (!l) throw new Error('No layout named ' + a._[1]); const ids = a.ids ? String(a.ids).split(',') : [], album = loadAlbum(a.album || '.');

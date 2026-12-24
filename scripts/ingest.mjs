@@ -4,8 +4,8 @@ import path from 'node:path';
 import os from 'node:os';
 import sharp from 'sharp';
 import exifr from 'exifr';
-import ort from 'onnxruntime-node';
-import { args, loadAlbum, readJSON, writeJSON, pool, ROOT } from './lib.mjs';
+import { args, loadAlbum, readJSON, writeJSON, pool, CHILD_TYPES } from './lib.mjs';
+import { findFaces } from './faces.mjs';
 
 const a = args(), album = loadAlbum(a._[0] || '.');
 const srcs = [].concat(album.photosDir || 'photos').map(d => path.resolve(album.dir, d));
@@ -25,30 +25,16 @@ const old = new Map(prev.photos.map(p => [p.path, p]));
 const offsets = { ...(prev.offsets || {}) };
 if (typeof a.offset === 'string') for (const s of a.offset.split(',')) { const i = s.lastIndexOf('='); offsets[s.slice(0, i).trim()] = Number(s.slice(i + 1)); }
 
-const session = await ort.InferenceSession.create(path.join(ROOT, 'assets', 'models', 'yunet.onnx'), { intraOpNumThreads: 1, interOpNumThreads: 1 });
-async function faces(buf) {
-  const S = 640, { data, info } = await sharp(buf).resize(S, S, { fit: 'inside' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const t = new Float32Array(3 * S * S);
-  for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) { const i = (y * info.width + x) * 3, o = y * S + x; t[o] = data[i + 2]; t[S * S + o] = data[i + 1]; t[2 * S * S + o] = data[i]; }
-  const r = await session.run({ input: new ort.Tensor('float32', t, [1, 3, S, S]) }), c = [];
-  for (const s of [8, 16, 32]) { const n = S / s, cl = r['cls_' + s].data, ob = r['obj_' + s].data, bb = r['bbox_' + s].data;
-    for (let i = 0; i < n * n; i++) { const q = Math.sqrt(Math.min(1, Math.max(0, cl[i])) * Math.min(1, Math.max(0, ob[i]))); if (q < 0.65) continue;
-      const w = Math.exp(bb[i * 4 + 2]) * s, h = Math.exp(bb[i * 4 + 3]) * s; c.push({ x: (i % n + bb[i * 4]) * s - w / 2, y: (Math.floor(i / n) + bb[i * 4 + 1]) * s - h / 2, w, h, q }); } }
-  c.sort((p, q) => q.q - p.q); const keep = [];
-  for (const b of c) if (!keep.some(k => { const ix = Math.max(0, Math.min(b.x + b.w, k.x + k.w) - Math.max(b.x, k.x)), iy = Math.max(0, Math.min(b.y + b.h, k.y + k.h) - Math.max(b.y, k.y)), I = ix * iy; return I / (b.w * b.h + k.w * k.h - I) > 0.3; })) keep.push(b);
-  const z = v => Math.round(v * 1e4) / 1e4;
-  return keep.map(b => ({ x: z(b.x / info.width), y: z(b.y / info.height), w: z(b.w / info.width), h: z(b.h / info.height), q: z(b.q) }));
-}
-
+const lying = CHILD_TYPES.has(album.type); // babies lie sideways in laps and cradles
 let done = 0; const failed = [];
 const list = (await pool(files, Math.max(2, Math.min(6, os.cpus().length - 2)), async ({ f, folder }) => {
   try {
     const st = fs.statSync(f), o = old.get(f);
-    if (o && o.mtime === st.mtimeMs && fs.existsSync(path.join(T, o.id + '.jpg'))) return { ...o, folder };
+    if (o && o.mtime === st.mtimeMs && !!o.lying === lying && fs.existsSync(path.join(T, o.id + '.jpg'))) return { ...o, folder };
     const [m, e] = await Promise.all([sharp(f).metadata(), exifr.parse(f, { pick: ['DateTimeOriginal', 'CreateDate', 'SubSecTimeOriginal', 'Model', 'SerialNumber', 'BodySerialNumber'], reviveValues: false }).catch(() => null)]);
     const turn = m.orientation >= 5, th = await sharp(f, { autoOrient: true }).resize(1600, 1600, { fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 86 }).toBuffer({ resolveWithObject: true });
     const g = await sharp(th.data).resize(512, 512, { fit: 'inside' }).greyscale().raw().toBuffer({ resolveWithObject: true }), W = g.info.width, H = g.info.height, d = g.data;
-    const fc = await faces(th.data);
+    const fc = await findFaces(th.data, { lying });
     const lap = (x0, y0, x1, y1) => { let s = 0, q = 0, n = 0; for (let y = Math.max(1, y0); y < Math.min(H - 1, y1); y++) for (let x = Math.max(1, x0); x < Math.min(W - 1, x1); x++) { const i = y * W + x, v = 4 * d[i] - d[i - 1] - d[i + 1] - d[i - W] - d[i + W]; s += v; q += v * v; n++; } return n ? q / n - (s / n) ** 2 : 0; };
     const big = [...fc].sort((p, q) => q.w * q.h - p.w * p.h)[0];
     let sum = 0, lo = 0, hi = 0; for (const v of d) { sum += v; if (v < 6) lo++; if (v > 250) hi++; }
@@ -56,7 +42,7 @@ const list = (await pool(files, Math.max(2, Math.min(6, os.cpus().length - 2)), 
     const avg = (await sharp(th.data).stats()).dominant;
     const dt = /(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/.exec(e?.DateTimeOriginal || e?.CreateDate || '');
     return { path: f, folder, mtime: st.mtimeMs, w: turn ? m.height : m.width, h: turn ? m.width : m.height, thumbW: th.info.width, taken: dt ? Date.UTC(dt[1], dt[2] - 1, dt[3], dt[4], dt[5], dt[6]) + (Number(`0.${e.SubSecTimeOriginal || 0}`) * 1000 || 0) : null,
-      camera: e?.Model ? String(e.Model).trim() + '|' + (e.SerialNumber || e.BodySerialNumber || '') : 'unknown', id: o?.id, faces: fc, sharp: Math.round(lap(0, 0, W, H)), faceSharp: big ? Math.round(lap(big.x * W | 0, big.y * H | 0, (big.x + big.w) * W | 0, (big.y + big.h) * H | 0)) : null,
+      camera: e?.Model ? String(e.Model).trim() + '|' + (e.SerialNumber || e.BodySerialNumber || '') : 'unknown', id: o?.id, faces: fc, lying, sharp: Math.round(lap(0, 0, W, H)), faceSharp: big ? Math.round(lap(big.x * W | 0, big.y * H | 0, (big.x + big.w) * W | 0, (big.y + big.h) * H | 0)) : null,
       bright: Math.round(sum / d.length), dark: +(lo / d.length).toFixed(3), blown: +(hi / d.length).toFixed(3), hash, colour: '#' + [avg.r, avg.g, avg.b].map(v => v.toString(16).padStart(2, '0')).join(''), _t: th.data };
   } catch (err) { failed.push(`${path.basename(f)}: ${err.message}`); return null; } finally { if (++done % 200 === 0) console.log(`${done}/${files.length}`); }
 })).filter(Boolean);

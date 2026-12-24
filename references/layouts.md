@@ -32,7 +32,7 @@ Starters: stack-soft-crossing, stack-soft-crossing-5, stack-cascade, stack-corne
 
 ## Choosing
 
-`layouts.mjs list [--photos N] [--group NAME]` shows all starters with their purpose. Groups: cover, opener, hero, stack, crossing, pair, sequence, grid, panorama, shape, family, type, closing.
+`layouts.mjs list [--photos N] [--group NAME]` shows all starters with their purpose. Groups: cover, opener, hero, stack, crossing, pair, sequence, grid, panorama, shape, family, type, closing, child, rite, gather. The last three were made for baptisms, baby functions and family events, but `rite` and `gather` also suit weddings.
 
 | Moment | Try |
 |---|---|
@@ -44,6 +44,9 @@ Starters: stack-soft-crossing, stack-soft-crossing-5, stack-cascade, stack-corne
 | Couple playing, walking, dancing | seq-four-columns, seq-steps, shape-sweep |
 | Decor, jewellery, food | grid-details, pano-stack |
 | Family stage | family-lead, family-wall-12, family-wall-18, family-two-big |
+| One child: name, hands, cradle, months | the `child` group |
+| Rite in steps, candle, water, white dress, offering | the `rite` group |
+| Food and guests, blessings in words, new house, old photos | the `gather` group |
 | Pause | type-monogram, closing-small, pair-half-and-half |
 
 Match box shape to photo shape. On 30x12 a page is wider than tall, so a full page crops a vertical portrait hard; on 24x16 a page is a portrait. When a vertical photo loses too much, use a tall column or a frame.

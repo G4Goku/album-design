@@ -1,6 +1,6 @@
 # album-designer
 
-A Claude Code skill that designs print-ready wedding albums from a folder of edited JPGs: it sorts events, picks photos, designs spreads, makes a preview PDF, then exports 300 DPI JPGs and layered PSDs.
+A Claude Code skill that designs print-ready albums from a folder of edited JPGs, for weddings, baptisms, baby naming days, choroonu, birthdays, communions, anniversaries, housewarmings and other functions: it sorts events, picks photos, designs spreads, makes a preview PDF, then exports 300 DPI JPGs and layered PSDs.
 
 ## Install
 
@@ -21,11 +21,14 @@ node scripts/setup.mjs
 |---|---|
 | Workflow, questions, checkpoints | `SKILL.md` |
 | Studio taste, story order, fonts, print notes | `references/` |
+| Other functions: order, must-have photos, look | `references/functions.md` |
+| Function types and their targets | `TYPES` in `scripts/lib.mjs` |
 | Starter layouts | `layouts/*.json` |
 | Print and design checks | `scripts/checks.mjs` |
 | Crop, bleed and grid maths | `scripts/lib.mjs` |
 | Drawing photos, text and shapes | `scripts/engine.mjs` |
-| Sorting, faces, near-duplicates | `scripts/ingest.mjs` |
+| Sorting, near-duplicates | `scripts/ingest.mjs` |
+| Face detection, also for babies lying down | `scripts/faces.mjs` |
 | JPG and PSD export | `scripts/export.mjs` |
 
 ## Try the layouts without photos
@@ -42,6 +45,6 @@ node scripts/render.mjs <folder> --dpi 50
 - PSD text is an image layer, not editable type.
 - Covers are flat front and back pages, without spine or wrap.
 - Checks do not see a face cut by a curved, arch or circle mask.
-- Tested on a 35 photo sample; not yet on a full wedding.
+- Tested on a 35 photo sample; not yet on a full wedding or a real baby function.
 
 Never commit client photos or album folders. `.gitignore` blocks the usual files.

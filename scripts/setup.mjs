@@ -9,7 +9,7 @@ const fonts = ['cormorantgaramond/CormorantGaramond[wght].ttf', 'cormorantgaramo
   'bodonimoda/BodoniModa[opsz,wght].ttf', 'poppins/Poppins-Light.ttf', 'poppins/Poppins-Regular.ttf', 'jost/Jost[wght].ttf',
   'pinyonscript/PinyonScript-Regular.ttf', 'allura/Allura-Regular.ttf', 'monsieurladoulaise/MonsieurLaDoulaise-Regular.ttf',
   'mrdehaviland/MrDeHaviland-Regular.ttf', 'parisienne/Parisienne-Regular.ttf', 'tenorsans/TenorSans-Regular.ttf',
-  'manjari/Manjari-Regular.ttf', 'forum/Forum-Regular.ttf'];
+  'manjari/Manjari-Regular.ttf', 'chilanka/Chilanka-Regular.ttf', 'quicksand/Quicksand[wght].ttf', 'forum/Forum-Regular.ttf'];
 const jobs = fonts.map(f => [G + f.split('/').map(encodeURIComponent).join('/'), 'assets/fonts/' + path.basename(f).replace(/\[.*\]/, '')]);
 jobs.push(['https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx', 'assets/models/yunet.onnx']);
 let bad = 0;

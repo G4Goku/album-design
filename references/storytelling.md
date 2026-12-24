@@ -1,5 +1,7 @@
 # Story, order and selection
 
+The event lists and spread counts here are for weddings. For any other function take them from `functions.md`; the parts on rhythm, choosing and pairing apply to all.
+
 ## Order of events
 
 Use the photos' own time and folders. These lists help name what you see; customs differ by family, so ask the user when unsure.

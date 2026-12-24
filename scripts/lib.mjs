@@ -31,15 +31,23 @@ export const FONTS = {
   'poppins-light': ['Poppins Light', 'Poppins-Light.ttf'], poppins: ['Poppins', 'Poppins-Regular.ttf'], jost: ['Jost', 'Jost.ttf'],
   pinyon: ['Pinyon Script', 'PinyonScript-Regular.ttf'], allura: ['Allura', 'Allura-Regular.ttf'], parisienne: ['Parisienne', 'Parisienne-Regular.ttf'],
   monsieur: ['Monsieur La Doulaise', 'MonsieurLaDoulaise-Regular.ttf'], dehaviland: ['Mr De Haviland', 'MrDeHaviland-Regular.ttf'],
-  malayalam: ['Manjari', 'Manjari-Regular.ttf'],
+  malayalam: ['Manjari', 'Manjari-Regular.ttf'], 'malayalam-hand': ['Chilanka', 'Chilanka-Regular.ttf'], quicksand: ['Quicksand', 'Quicksand.ttf'],
 };
 export const SCRIPT_FONTS = new Set(['pinyon', 'allura', 'parisienne', 'monsieur', 'dehaviland']);
+
+// Function types. avg and stacks are the album-level targets: small, quiet functions need less on a page than a wedding.
+export const TYPES = {
+  wedding: { avg: 4, stacks: 0.3 }, engagement: { avg: 4, stacks: 0.3 }, birthday: { avg: 4, stacks: 0.3 }, anniversary: { avg: 4, stacks: 0.25 }, housewarming: { avg: 4, stacks: 0.25 }, function: { avg: 4, stacks: 0.25 },
+  baptism: { avg: 3, stacks: 0.2 }, naming: { avg: 3, stacks: 0.2 }, choroonu: { avg: 3, stacks: 0.2 }, baby: { avg: 3, stacks: 0.2 }, communion: { avg: 3, stacks: 0.2 }, vidyarambham: { avg: 3, stacks: 0.2 }, maternity: { avg: 2.5, stacks: 0.15 },
+};
+export const CHILD_TYPES = new Set(['baptism', 'naming', 'choroonu', 'baby', 'birthday']);
 
 export function loadAlbum(dir) {
   dir = path.resolve(dir);
   const f = path.join(dir, 'album.json');
   if (!fs.existsSync(f)) throw new Error(`No album.json in ${dir}`);
   const album = { bleed: 0.125, safe: 0.5, gutterSafe: 0.5, ...readJSON(f), dir };
+  album.type ??= 'wedding'; if (!TYPES[album.type]) throw new Error(`album.json type "${album.type}" is unknown. Use one of: ${Object.keys(TYPES).join(', ')}`);
   album.palette = { paper: '#ffffff', ink: '#2b2622', accent: '#8a6a3b', deep: '#4a0e0c', soft: '#ece5dc', ...album.palette };
   album.fonts = { title: 'italiana', script: 'pinyon', body: 'poppins-light', ...album.fonts };
   if (!(album.size?.w > 0 && album.size?.h > 0)) throw new Error('album.json needs size {"w":30,"h":12}: open spread, inches');
