@@ -160,7 +160,7 @@ export const isBackground = l => !!l.backdrop || isGhost(l) || !!l.fade;
 // Pairs of sharp photos lying on each other. A photo on a background does not count.
 export function overlaps(layers) {
   const p = layers.filter(l => l.kind === 'photo'), out = [];
-  p.forEach((a, i) => p.slice(i + 1).forEach(b => { if (isBackground(a)) return;
+  p.forEach((a, i) => p.slice(i + 1).forEach(b => { if (isBackground(a) || a.again || b.again) return;
     const w = Math.min(a.at.x + a.at.w, b.at.x + b.at.w) - Math.max(a.at.x, b.at.x), h = Math.min(a.at.y + a.at.h, b.at.y + b.at.h) - Math.max(a.at.y, b.at.y); if (w > 0.05 && h > 0.05) out.push([a, b]); }));
   return out;
 }
@@ -168,13 +168,15 @@ export function overlaps(layers) {
 export function resolve(album, spread) {
   const page = pageSize(album, spread), pal = album.palette || {};
   const col = c => (c && pal[c]) || c;
-  const layers = [];
-  for (const raw of spread.layers || []) {
+  const layers = []; let base;
+  for (const raw0 of spread.layers || []) {
+    // again: the photo before it once more, in exact register, with another look (bw, mask): colour splash, split
+    const raw = raw0.again ? { ...(({ id, slot, box, pad, focus, zoom }) => ({ id, slot, box, pad, focus, zoom }))(base || {}), ...raw0 } : raw0; if (raw.kind === 'photo' && !raw.again) base = raw;
     const list = raw.kind === 'grid' ? expandGrid(raw, page, album.photos) : raw.kind === 'tiles' ? expandTiles(raw, page) : raw.kind === 'mosaic' ? expandMosaic(raw, page) : [raw];
     for (const l0 of list) {
       const l = { ...l0, color: col(l0.color) };
       let b = l.abs || boxToInches(l, page);
-      if (l.kind === 'photo' || l.kind === 'rect') {
+      if (l.kind === 'photo' || l.kind === 'rect' || l.kind === 'svg' && l.stretch) {
         if (l.mat) layers.push({ kind: 'rect', name: 'mat', color: col(l.matColor) || '#ffffff', at: { x: b.x - l.mat, y: b.y - l.mat, w: b.w + 2 * l.mat, h: b.h + 2 * l.mat }, radius: l.radius ? l.radius + l.mat : 0 });
         b = intoBleed(b, page, album.bleed);
       }

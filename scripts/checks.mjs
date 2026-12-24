@@ -16,7 +16,7 @@ export async function checkAlbum(album, spreads, { whole = true } = {}) {
     let r; try { r = await renderLayers(album, s, dpi); } catch (err) { e(/font/i.test(err.message) ? 'font' : 'render', err.message); return; }
     const { page, layers: L } = r.resolved, mid = page.w / 2, areas = [];
     for (const [i, l] of L.entries()) {
-      if (l.kind === 'photo') {
+      if (l.kind === 'photo' && !l.again) {
         // Centre rule: a photo belongs to one page. Only a background (a scene, a pale or fading photo, a band) may pass over the fold.
         const crosses = !isCover(s) && l.at.x < mid - 0.03 && l.at.x + l.at.w > mid + 0.03, name = l.id || 'slot ' + (l.slot ?? '?');
         if (crosses) {
@@ -41,7 +41,7 @@ export async function checkAlbum(album, spreads, { whole = true } = {}) {
           if (f.cut <= 0.1 && (f.x < 0.15 || f.y < 0.15 || f.x + f.w > page.w - 0.15 || f.y + f.h > page.h - 0.15)) e('face-trim', `${l.id}: a face is in the trim zone`);
           const vx = Math.max(f.x, l.at.x), vy = Math.max(f.y, l.at.y), seen = { x: vx, y: vy, w: Math.min(f.x + f.w, l.at.x + l.at.w) - vx, h: Math.min(f.y + f.h, l.at.y + l.at.h) - vy }; // only the visible part can be covered
           for (const t of L.slice(i + 1)) {
-            const b = t.kind === 'text' ? t.ink : t.kind === 'photo' || t.kind === 'rect' ? t.at : null; if (!b || (t.opacity ?? 1) < 0.15 || t.kind === 'rect' && t.fade) continue;
+            const b = t.kind === 'text' ? t.ink : t.kind === 'photo' || t.kind === 'rect' ? t.at : null; if (!b || t.again || (t.opacity ?? 1) < 0.15 || t.kind === 'rect' && t.fade) continue;
             if (over(seen, b) > 0.1 * f.w * f.h) e('face-covered', `${l.id}: a face is covered by ${t.kind === 'text' ? `text "${t.text.slice(0, 20)}"` : t.id || t.kind}`);
           }
         }

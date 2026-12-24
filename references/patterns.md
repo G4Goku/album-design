@@ -2,7 +2,7 @@
 
 The ideas behind the studio's pages, recorded leaf by leaf from delivered albums. A pattern is a reason for a page to look the way it does; a layout is one example of it. Pick the pattern from the photos first, then a layout, then change its proportions to suit.
 
-`node S/scripts/layouts.mjs patterns` lists every pattern with its layouts. `list --pattern rise --photos 5-8` narrows it down. `aNN-...` is leaf NN of studio album A (24x16, 58 leaves, haldi to farewell, Hindu wedding); `bNN-...` is leaf NN of album B (30x12, 46 leaves, couple session to reception, Hindu wedding); `cNN-...` is leaf NN of album C (30x12, 60 leaves, engagement, sweet ceremony and church wedding, Christian). For 30x12 and 32x12 start with albums B and C, for 24x16 and 24x15 with album A. `[tall pages]` marks layouts made for the tall sizes; on wide pages check that single people still fit, or widen their tiles.
+`node S/scripts/layouts.mjs patterns` lists every pattern with its layouts. `list --pattern rise --photos 5-8` narrows it down. `aNN-...` is leaf NN of studio album A (24x16, 58 leaves, haldi to farewell, Hindu wedding); `bNN-...` is leaf NN of album B (30x12, 46 leaves, couple session to reception, Hindu wedding); `cNN-...` is leaf NN of album C (30x12, 60 leaves, engagement, sweet ceremony and church wedding, Christian); `dNN-...` is leaf NN of album D (30x12, 22 leaves, almost only the couple, temple wedding). For 30x12 and 32x12 start with albums B and C, and D for couple leaves, for 24x16 and 24x15 with album A. `[tall pages]` marks layouts made for the tall sizes; on wide pages check that single people still fit, or widen their tiles.
 
 ## The patterns
 
@@ -45,6 +45,12 @@ The ideas behind the studio's pages, recorded leaf by leaf from delivered albums
 | `card` | A whole block with one thin white edge, on a page of colour | Decor and food, a small ceremony at home | `mat` 0.07 to 0.10 in on the `tiles` layer, field from the stage or cloth |
 | `glass` | A see-through band, white or black, over the foot or top of a photo carries the words | A title on a photo without empty space | 13 to 18% high, opacity 0.7 to 0.8, over ground or cloth, never over a face |
 | `rounded` | Softly rounded photos with wide even gaps (0.24 in) | Close family, children, home | One leaf or one short event, not mixed with hairline gaps |
+| `colour-split` | One photo, part black and white and part in colour, divided by a white line or a sweeping curve (`"again": true`) | Couple small in a great place | Everyone lies wholly on the colour side, clear of the line. Never through a face or body. Once or twice in an album |
+| `lens` | A circle or large round edge cuts a photo; it may stand over both pages with a different moment inside | One place, several moments; the peak of a ritual | All photos share horizon and light. A fine line marks the edge |
+| `blend` | Two photos of one background melt into each other, or a giant black and white portrait melts in from the edge | Couple in one light, near and far | Only backgrounds meet in the melting zone; at least a head's width between people |
+| `macro-ground` | A tight detail (hands, garland, cloth) fills the page and carries the whole photo in a rounded frame | An embrace, thali, ring | The detail shows no face. Same moment as the frame |
+| `keyline` | One thin rounded line runs just inside the edge of the whole leaf | Tie two or three portraits together | 1 pt, white on dark photos, crosses no face. One leaf in ten |
+| `organic` | The photo is cut along a soft shape that is in the picture: mirror, lamp, veil | Getting ready at the mirror | Draw the path for that photo; the sample shape is only a start |
 
 ## How the ideas are combined
 
@@ -141,6 +147,32 @@ Portraits interrupt the ceremony too (13, 15), not only the families. The denses
 | 51 to 56 | Hall, candles, cake, families | columns, half-field, pillar, band, quilt |
 | 57 to 61 | Couple, family, new home, couple, farewell | glass, full, broken-cell, half-field, band |
 
+## What album D teaches
+
+For an album, or a part of one, that has few events and many couple portraits:
+
+- **One to four photos a leaf, every leaf another idea.** 22 leaves, only three with more than six photos. No ordinary grid.
+- **Far, then near.** Nearly every leaf holds one photo with the couple small in the place and one close.
+- **Colour beside black and white is the main rhythm**: the same walk twice, a strip under the colour photos, a slice of one photo.
+- **The place is a character.** Pond, steps, temple roof and trees fill a third or more of the leaf, darkened when frames lie on them.
+- **Soft corners belong to this kind of album**: 0.12 to 0.25 in, or one or two large corners of 0.65 in with the others square.
+- **A haze or shade grows from the foot** of close-ups; it grounds them and gives words a place.
+- **Words are two or three, in script**, on about one leaf in three.
+- **Special shapes keep apart**: lens, wave, triptych and organic cut never on neighbouring leaves.
+
+## Pace of album D
+
+| Leaves | Event | Main patterns |
+|---|---|---|
+| 02 to 04 | Couple session in the old town | touching, scene |
+| 05 to 07 | Groom, getting ready, mirror | keyline, columns, organic |
+| 08 to 09 | Thali and garlands | lens, quilt |
+| 10 | After the ceremony | full |
+| 11 to 13 | Pond and old house | colour-split, rounded, blend |
+| 14 | Friends | rounded, pair-of-moments |
+| 15 to 20 | Couple: walk, pond, close | triptych, lens, scene, macro-ground, touching |
+| 21 to 23 | Couple, last scenes | blend, full, scene |
+
 ## Changed on purpose
 
-About 20 leaves of album A lay photos on a pale or wide background; they are stored that way (`underlay`, `scene`). Framed photos that crossed the fold by a few percent now end on it. A few sharp photos that lay on other sharp ones were moved to touch instead. Long paragraphs in tiny type became one short line or nothing. Clip art was left out. In album B the second large photo of leaf 42 ran across the fold and now starts on it, and words on strips got a dark shade behind them. Its run of eight family leaves is too long: put a couple leaf in after every two or three. In album C two wide photos crossed the fold and now end on it, one framed photo that lay on another now hangs under it, and a name strip over a portrait needs a face-free lower third. Quotes in tiny type were left out.
+About 20 leaves of album A lay photos on a pale or wide background; they are stored that way (`underlay`, `scene`). Framed photos that crossed the fold by a few percent now end on it. A few sharp photos that lay on other sharp ones were moved to touch instead. Long paragraphs in tiny type became one short line or nothing. Clip art was left out. In album B the second large photo of leaf 42 ran across the fold and now starts on it, and words on strips got a dark shade behind them. Its run of eight family leaves is too long: put a couple leaf in after every two or three. In album C two wide photos crossed the fold and now end on it, one framed photo that lay on another now hangs under it, and a name strip over a portrait needs a face-free lower third. Quotes in tiny type were left out. In album D the grey bars across tiles, the leftover colour block over a photo, the logo-like word art and the small paragraphs were left out; words no longer run over the edge of a photo.
