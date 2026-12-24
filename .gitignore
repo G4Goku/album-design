@@ -1,0 +1,19 @@
+node_modules/
+# downloaded by scripts/setup.mjs
+assets/fonts/
+assets/models/
+# never commit client work
+work/
+preview/
+print/
+photos/
+album.json
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.psd
+*.pdf
+*.log
+.env

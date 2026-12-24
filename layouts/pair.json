@@ -1,0 +1,6 @@
+[
+ {"name":"pair-full","use":"Two equal full page portraits, for example bride and groom, facing each other","layers":[{"kind":"photo","box":[0,0,50,100]},{"kind":"photo","box":[50,0,50,100]}]},
+ {"name":"pair-offset","use":"Two portraits set high and low so they talk across the fold","layers":[{"kind":"photo","box":[0,0,50,82],"pad":[1.6,0,1.6,0]},{"kind":"photo","box":[50,18,50,82],"pad":[1.6,0,1.6,0]},{"kind":"text","box":[54,4,34,12],"text":"a small caption","font":"script","size":42,"color":"accent","valign":"middle"}]},
+ {"name":"pair-overlap-block","use":"Colour block tucked behind an off centre landscape photo, tall photo opposite","layers":[{"kind":"rect","box":[26,0,24,100],"color":"soft"},{"kind":"photo","box":[0,0,50,100],"pad":[1.2,2.4,1.2,2.4]},{"kind":"photo","box":[58,0,42,100]}]},
+ {"name":"pair-half-and-half","use":"Tall full bleed photo, wide white space, small square photo","layers":[{"kind":"photo","box":[0,0,38,100]},{"kind":"photo","box":[62,26,24,48]}]}
+]

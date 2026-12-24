@@ -1,0 +1,7 @@
+[
+ {"name":"hero-facing-frame","use":"Studio signature: full page portrait facing a smaller framed photo with wide margins","layers":[{"kind":"photo","box":[0,0,50,100]},{"kind":"photo","box":[50,0,50,100],"pad":[2.4,1.6,2.4,1.6]}]},
+ {"name":"hero-two-thirds","use":"One photo over two thirds of the spread, one slim portrait in white space","layers":[{"kind":"photo","box":[0,0,66,100]},{"kind":"photo","box":[66,0,34,100],"pad":[1.4,1.8,1.4,1.8]}]},
+ {"name":"hero-ghost-inset","use":"Faint oversized portrait behind one matted photo, facing a full page","layers":[{"kind":"photo","box":[0,0,50,86],"opacity":0.24},{"kind":"photo","box":[0,0,50,100],"pad":[2.6,2.4,2.6,2.4],"mat":0.09},{"kind":"photo","box":[50,0,50,100]}]},
+ {"name":"hero-deep-mat","bg":"deep","use":"Two pages on a deep colour from the clothes: framed left, full bleed right","layers":[{"kind":"photo","box":[0,0,50,100],"pad":[1.5,1.2,1.5,1.2]},{"kind":"photo","box":[50,0,50,100]}]},
+ {"name":"hero-cinema","bg":"#0f0d0c","use":"Night or low key: wide cinema crop on near black with one line of text","layers":[{"kind":"photo","box":[0,12,100,70]},{"kind":"text","box":[30,86,17,7],"text":"one line, quietly","font":"body","size":13,"color":"#e9e3da","align":"right","valign":"middle"}]}
+]

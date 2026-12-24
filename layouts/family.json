@@ -1,0 +1,6 @@
+[
+ {"name":"family-lead","use":"One important family photo with six smaller groups","layers":[{"kind":"photo","box":[0,0,50,100],"pad":[1,1.6,0.6,1.6]},{"kind":"grid","box":[50,0,50,100],"rows":[2,2,2],"gap":0.06,"pad":[0.8,1,1,1],"fit":"justified"}]},
+ {"name":"family-wall-12","use":"Twelve group photos, nobody cropped, equal calm margins","layers":[{"kind":"grid","box":[0,0,50,100],"rows":[2,2,2],"gap":0.06,"pad":[1.2,1.1,0.9,1.1],"fit":"justified"},{"kind":"grid","box":[50,0,50,100],"rows":[2,2,2],"gap":0.06,"pad":[0.9,1.1,1.2,1.1],"fit":"justified"}]},
+ {"name":"family-wall-18","use":"Stage photos in volume: eighteen groups. Follow with a quiet spread","layers":[{"kind":"grid","box":[0,0,50,100],"rows":[3,3,3],"gap":0.06,"pad":[1.1,1.2,0.7,1.2],"fit":"justified"},{"kind":"grid","box":[50,0,50,100],"rows":[3,3,3],"gap":0.06,"pad":[0.7,1.2,1.1,1.2],"fit":"justified"}]},
+ {"name":"family-two-big","use":"Both families, one per page, equal weight","layers":[{"kind":"photo","box":[0,0,50,100],"pad":[1,1.8,0.8,1.8]},{"kind":"photo","box":[50,0,50,100],"pad":[0.8,1.8,1,1.8]},{"kind":"text","box":[32,88,14.5,7],"text":"two families","font":"script","size":38,"color":"accent","align":"right","valign":"middle"}]}
+]

@@ -1,0 +1,4 @@
+[
+ {"name":"type-letter","use":"Quiet page of text between two photos: vows, a letter, a blessing","layers":[{"kind":"photo","box":[0,0,30,100]},{"kind":"text","box":[32,20,16,16],"text":"Title","font":"title","size":36,"color":"ink","align":"center","valign":"middle","leading":1.1},{"kind":"text","box":[33,40,14,44],"text":"Three or four lines at most.","font":"body","size":13,"color":"ink","align":"center","leading":1.7},{"kind":"photo","box":[50,0,50,100]}]},
+ {"name":"type-monogram","bg":"soft","use":"Almost empty: monogram and date facing one photo. A pause between events","layers":[{"kind":"text","box":[12,34,26,24],"text":"A & A","font":"title","size":108,"color":"accent","align":"center","valign":"middle","leading":1.1},{"kind":"text","box":[12,60,26,6],"text":"DATE","font":"body","size":11,"color":"ink","align":"center","leading":1.7,"tracking":0.3},{"kind":"photo","box":[50,0,50,100],"pad":[2,1.4,2,1.4],"radius":0.12}]}
+]
