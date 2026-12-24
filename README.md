@@ -21,6 +21,7 @@ node scripts/setup.mjs
 |---|---|
 | Workflow, questions, checkpoints | `SKILL.md` |
 | Studio style (tiles, margins, gaps), story order, fonts, print notes | `references/` |
+| Design patterns learned leaf by leaf from delivered albums | `references/patterns.md`, `layouts/studio-*.json` |
 | Other functions: order, must-have photos, look | `references/functions.md` |
 | Function types and their targets | `TYPES` in `scripts/lib.mjs` |
 | Starter layouts | `layouts/*.json` |

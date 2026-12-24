@@ -83,6 +83,7 @@ function maskSVG(l, w, h, dpi) {
   if (l.mask === 'ellipse' || l.mask === 'circle') { const rr = Math.min(w, h) / 2; shape = `<ellipse cx="${w / 2}" cy="${h / 2}" rx="${l.mask === 'circle' ? rr : w / 2}" ry="${l.mask === 'circle' ? rr : h / 2}" ${a}/>`; }
   else if (l.mask === 'arch') { const c = Math.min(w / 2, h); shape = `<path d="M0 ${h}V${c}A${w / 2} ${c} 0 0 1 ${w} ${c}V${h}Z" ${a}/>`; }
   else if (l.mask) shape = `<svg width="${w}" height="${h}" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${l.mask}" fill="#fff" fill-opacity="${op}"/></svg>`;
+  else if (l.corners) { const [p, q, s, t] = l.corners.map(v => Math.min(v * dpi, w / 2, h / 2)); shape = `<path d="M${p} 0H${w - q}A${q} ${q} 0 0 1 ${w} ${q}V${h - s}A${s} ${s} 0 0 1 ${w - s} ${h}H${t}A${t} ${t} 0 0 1 0 ${h - t}V${p}A${p} ${p} 0 0 1 ${p} 0Z" ${a}/>`; }
   else shape = `<rect width="${w}" height="${h}" rx="${r}" ${a}/>`;
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs>${defs}</defs>${shape}</svg>`);
 }
@@ -103,7 +104,7 @@ async function photoLayer(album, l, w, h, dpi) {
   if (l.tone) im = im.modulate({ brightness: Math.min(1.25, Math.max(0.8, l.tone.brightness ?? 1)), saturation: Math.min(1.3, Math.max(0, l.tone.saturation ?? 1)) });
   if (l.bw) im = im.modulate({ saturation: 0 });
   const rgb = await im.toColourspace('srgb').removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const plain = !l.radius && !l.mask && !l.fade && (l.opacity ?? 1) === 1;
+  const plain = !l.radius && !l.corners && !l.mask && !l.fade && (l.opacity ?? 1) === 1;
   let s = sharp(rgb.data, { raw: { width: w, height: h, channels: rgb.info.channels } }).toColourspace('srgb').ensureAlpha();
   if (!plain) s = s.composite([{ input: maskSVG(l, w, h, dpi), blend: 'dest-in' }]);
   return s.raw().toBuffer();
@@ -132,6 +133,7 @@ export async function renderLayers(album, spread, dpi) {
       left = px(l.at.x); top = px(l.at.y); w = px(l.at.x + l.at.w) - left; h = px(l.at.y + l.at.h) - top;
       if (w < 1 || h < 1) throw new Error(`Spread ${spread.id}: a ${l.kind} layer has no size. Check box and pad.`);
       data = l.kind === 'photo' ? await photoLayer(album, l, w, h, dpi) : await sharp(Buffer.from(shapeSVG(l, w, h, dpi))).resize(w, h, { fit: 'fill' }).toColourspace('srgb').ensureAlpha().raw().toBuffer();
+      if (l.kind === 'rect' && l.fade) data = await sharp(data, { raw: { width: w, height: h, channels: 4 } }).composite([{ input: maskSVG({ fade: l.fade }, w, h, dpi), blend: 'dest-in' }]).raw().toBuffer(); // a shade
     }
     // clip to canvas
     const x0 = Math.max(0, left), y0 = Math.max(0, top), x1 = Math.min(W, left + w), y1 = Math.min(H, top + h);

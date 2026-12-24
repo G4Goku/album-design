@@ -1,6 +1,6 @@
 # Layouts
 
-Contents: tiles, centre rule, overlaps, choosing, inventing, layer reference. Read `style-guide.md` first.
+Contents: tiles, mosaics, centre rule, backgrounds, sharp on sharp, choosing, inventing, layer reference. Read `style-guide.md` and `patterns.md` first.
 
 ## Tiles
 
@@ -16,45 +16,66 @@ Leave out `pad` for a full page, use the margins in the style guide for a framed
 
 Choose the split from the photos: count them, pick the main one, note which are tall or wide, then size the tiles to suit. Change the numbers of a starter freely.
 
+## Mosaics
+
+For steps, pinwheels and tiles that leave the block, which splitting a rectangle cannot make, use one `mosaic` layer per page. Each cell is `[x, y, width, height]` in percent of the spread, plus options if needed. Draw neighbours edge to edge: the gap is cut where cells touch, and only there.
+
+```json
+{"kind":"mosaic","cells":[[1.6,0,21.4,30],[23,8.8,21.4,21.2],[1.6,30,42.8,40],[1.6,70,21.4,30,{"opacity":0.35}],[23,70,21.4,22,{"kind":"rect","color":"soft"}]],"ids":["P0001","P0002","P0003","P0004"]}
+```
+Cells must not overlap each other. A cell that starts at y 0 or ends at y 100 runs off the page.
+
 ## The centre rule
 
-The fold is at x = 50. A photo's box ends at or before 50, or starts at or after 50. This includes every cell of a grid: give each page its own grid. Three equal photos in a row always put one on the fold, so use two per page, or three on one page.
+The fold is at x = 50. A framed photo or tile ends at or before 50, or starts at or after 50. This includes every cell of a grid: give each page its own grid. Three equal photos in a row always put one on the fold, so use two per page, or three on one page.
 
-**The exception: a designed crossing.** Something soft may travel over the fold when the crossing is itself the idea. There is no fixed recipe: invent a new one for each album. What must hold:
-1. The crossing photo has `"backdrop": true` and is soft: it fades, is faint (`opacity` 0.6 or less), or is a black and white shape or band that runs off the page. A plain framed photo on the centre is never a crossing, even in black and white.
-2. The middle stays calm. No sharp main photo and no face, hand gesture or ritual object there.
-3. Everything sharp keeps to its own page.
+## Backgrounds: free to cross and to lie under photos
 
-Ways to cross, as a start: two photos melting into each other (cross-melt), a ground line of detail (cross-ground), a hand drifting over with a photo on its empty end (overlap-soft-crossing, which also counts as an overlap). Others to invent: a saree border as a band, a garland curve, reflections.
+A background is a photo that carries the leaf while others sit on it. Give it `"backdrop": true`. It may cover both pages, cross the fold and lie under any number of photos. The `scene` layouts are examples, not a closed list: invent others from what the photo offers.
 
-One or two crossings in an album at most, or none.
+| Kind | How |
+|---|---|
+| Scene | Sharp photo over both pages, main people on one page, frames on the empty part of the other |
+| Darkened scene | The same with a shade under the frames: `{"kind":"rect","box":[0,0,60,100],"color":"#000000","opacity":0.7,"fade":{"side":"right","size":55}}` |
+| Melting | Covers 60 to 75% of the leaf and fades into paper or a deep colour (`fade`) |
+| Pale | `opacity` 0.2 to 0.4 under one page or both: flowers, cloth, water, crowd, a giant face |
+| Black and white | `bw`, often with `opacity` 0.5 to 0.7, under a colour frame |
+| Band or roof | Across both pages with paper above or below, or with tiles under it |
 
-Best sources: hands, cloth, borders, jewellery, sky, foliage. Bright, simple photos work; dark ones turn to flat grey. If the subject is not a face but blurred bystanders are detected, look at it, then add `"detail": true`.
+What must hold:
+1. **No face on the fold, none covered.** The check blocks it. Move the crop with `focus` and `zoom`, or make the background cover less of the leaf.
+2. **The photo has room.** Look for one large calm part: water, sky, wall, dark trees, blurred lights. Frames go there and nowhere else.
+3. **It is large enough.** Below 130 DPI is blocked and below 200 warned. A leaf 30 in wide needs a photo about 6000 px wide; with a smaller one use a melting background.
+4. **It belongs.** Same place, same light or same outfit as the frames on it.
+5. **It runs off the page, fades or is pale.** A plain framed photo on the centre is still wrong.
 
-Colour blocks may cross the fold. A single photo across the whole spread is not used, even without people.
+Two touching photos read as one piece with `"gap":0,"round":0.18` on `tiles`: only the outer corners are rounded. White lines round frames (`mat` 0.03 to 0.07) help on busy backgrounds. Text on a scene is white, short, and in the darkest calm part.
 
-## Overlaps: two spreads at most
+A background on about one leaf in three keeps it special; the check warns above 40% crossing the fold. Never the same treatment twice in a row.
 
-A photo lying on another photo, sharp or faint, is a rare accent. The check blocks an album with more than two such spreads. Use one only when the photo underneath has a large empty part (still water, plain wall, dark trees) and the top photo fits inside that part, or for a designed crossing. Never cascade corners, scatter small photos on a large one, or fill a page this way to fit more photos: use more tiles.
+## Sharp on sharp: two spreads at most
 
-Starters: overlap-calm-photo, overlap-faint-portrait, overlap-soft-crossing. If the user asks for more, set `"maxOverlaps"` in `album.json`.
+A framed photo lying on another framed photo is not the studio's taste. Never cascade corners or scatter small photos on a large one to fit more in: use more tiles. If the user asks for more, set `"maxOverlaps"` in `album.json`.
 
 ## Choosing
 
-`layouts.mjs list [--photos N] [--group NAME]` shows all starters with their purpose. Use mainly `tile`, `band`, `column` and `portrait`, which come straight from the studio's albums. Others: cover (only if asked for), hero, pair, sequence, grid, panorama, family, shape, type, crossing, overlap; and `child`, `rite`, `gather` for other functions.
+`layouts.mjs list [--photos N] [--group NAME]` shows all starters with their purpose; add `--pattern NAME` to search by idea. Start with the `studio-` groups, which are real leaves from the studio's albums, then `tile`, `band`, `column` and `portrait`. Others: cover (only if asked for), hero, pair, sequence, grid, panorama, family, shape, type, crossing, overlap; and `child`, `rite`, `gather` for other functions.
 
 | Moment | Try |
 |---|---|
-| First leaf of an event | caption-place, portrait-set, tile-frame-tall-three, hero-facing-frame |
-| Couple session | col-two-and-full, col-full-and-pair, portrait-set, seq-four-columns, strip-foot-columns, field-half |
-| Bride, groom | portrait-set, portrait-tint-names, portrait-tint-four, portrait-groom, col-squares |
-| Getting ready, home, prayer | tile-frame-six, tile-inset-cell, tile-masonry, col-tall-mat-tall |
-| Arrival, car, entry | col-dense-car, col-rhythm-framed-full, tile-col-and-hero |
-| Ritual in steps | strip-ritual, strip-rows, tile-seven-and-hero, tile-square-and-band, band-small-to-large, field-four-steps |
-| Offerings, blessings, sweets | tile-nine-and-hero, tile-step-up, tile-steps-dense |
-| One unforgettable frame | hero-facing-frame, hero-deep-mat, pair-half-and-half |
-| Close family | caption-under, tile-groups-four, tile-lead-three, tile-two-frames, tile-offset-columns, band-altar |
-| Stage families | tile-mirror-mosaic, tile-interlock, family-wall-12, family-wall-18 |
+| First leaf of an event | a07-field-ghost-band, a11-steps-word-gap, a43-venue-story, caption-place, portrait-set, tile-frame-tall-three, hero-facing-frame |
+| Couple session | scene-rounded-pair, scene-melts-to-paper, scene-half-and-stairs, a02-pale-page-block, a03-hang-under, a04-ghost-strip-tall, a05-corner-drift, a44-same-pose-two-scales, a56-couple-foot, col-two-and-full, col-full-and-pair, portrait-set, seq-four-columns, strip-foot-columns, field-half |
+| Bride, groom | scene-giant-portrait, a06-ghost-crown, a27-portrait-steps, a33-portrait-band, a42-window-word, a57-bride-hang, portrait-set, portrait-tint-names, portrait-tint-four, portrait-groom, col-squares |
+| Getting ready, home, prayer | a28-hanging-family, a32-lamp-and-offerings, tile-frame-six, tile-inset-cell, tile-masonry, col-tall-mat-tall |
+| Arrival, car, entry | a45-field-inserts, a58-homecoming, col-dense-car, col-rhythm-framed-full, tile-col-and-hero |
+| Ritual in steps | a34-pinwheel-motif, a35-checkerboard, a36-ritual-two-and-one, a37-eyes-above, a46-lamp-between, a47-two-towers, strip-ritual, strip-rows, tile-seven-and-hero, tile-square-and-band, band-small-to-large, field-four-steps |
+| Offerings, blessings, sweets | a13-quilt-and-aside, a14-staircase, a50-feeding-rows, tile-nine-and-hero, tile-step-up, tile-steps-dense |
+| One unforgettable frame | a09-melt-down, a25-two-moods, scene-alone, scene-melts-to-colour, a39-far-and-near, a52-breath, hero-facing-frame, hero-deep-mat, pair-half-and-half |
+| Close family | a10-frame-and-tower, a12-low-high, a23-one-tile-up, a38-shared-joint, a40-sink-group, a48-stage-from-behind, a49-wide-wall, caption-under, tile-groups-four, tile-lead-three, tile-two-frames, tile-offset-columns, band-altar |
+| Friends, dance, games | a08-groups-and-portrait, a17-hugs-many, a19-pinwheel-micro, a24-dance-steps, a26-frame-tower-friends, a29-hero-corner, a41-glance-and-pair |
+| Farewell | a59-farewell |
+| Stage families | a20-shifting-joints, a21-families-line, a31-two-ladders, a51-families-dense, a53-roof-and-rooms, a54-roof-uneven, tile-mirror-mosaic, tile-interlock, family-wall-12, family-wall-18 |
+| A great place: temple, pond, beach, hall | scene-alone, scene-letterbox, scene-roof, scene-film-strip, scene-window |
 | Decor, jewellery, food | grid-details, strip-thin-details, strip-three-bands |
 | Pause, text | portrait-text-column, pair-half-and-half |
 | One child, a rite, guests | the `child`, `rite` and `gather` groups |
@@ -63,7 +84,7 @@ Match box shape to photo shape. On 30x12 a page is wider than tall, so a full pa
 
 ## Inventing (about one spread in six)
 
-Stay in the studio's grammar: tiles, aligned edges, white space. Invent by changing proportions. Start from the photo:
+Stay in the studio's grammar: tiles, aligned edges, white space. Invent by taking a pattern from `patterns.md` to photos it was not used for, by joining two patterns, or by changing proportions; set `"pattern":["stair"]` on the spread so the check can judge variety. Start from the photo:
 1. **Find its line.** A gaze, an arm, a pallu, a staircase. Place the next photo where that line lands.
 2. **Find its empty space.** Text goes there, or leave it empty. Extend an empty wall or sky into a colour field sampled from it.
 3. **Borrow from the place.** Temple steps become stepped frames, church windows become arches, a doorway becomes a narrow slit.
@@ -84,8 +105,9 @@ A spread file: `{"type":"spread","layout":"custom","bg":"soft","layers":[...]}`.
 |---|---|
 | `photo` | `id`, `box`, `pad`, `focus` [x,y] 0 to 1 in the photo, `zoom` 1+, `bw`, `opacity` (under 0.5 counts as a ghost), `radius` in, `mat` in + `matColor`, `fade` {side,size} or a list, `mask` `circle` `ellipse` `arch` or an SVG path in a 100x100 space, `tone` {brightness,saturation}, `backdrop` and `detail` (see the centre rule) |
 | `grid` | `box`, `pad`, `rows` [3,3] or weights [[2,1],[1,2]], `rowHeights`, `gap` in, `ids`, `fit:"justified"` to size cells by photo shape (use for groups), `cells` {"4":{...}} to change one cell. For groups; use `tiles` for the rest |
-| `tiles` | `box`, `pad`, `split`, `ids`, `gap` in, `cells` (with `inset`, `label`), `mat` in + `matColor` round the whole block; photo fields apply to every tile |
-| `rect` | `box`, `color`, `opacity`, `radius`, `mask` |
+| `tiles` | `box`, `pad`, `split`, `ids`, `gap` in, `cells` (with `inset`, `label`), `mat` in + `matColor` round the whole block, `round` in for its outer corners only; photo fields apply to every tile |
+| `mosaic` | `cells` [[x,y,w,h,{options}],...], `ids`, `gap` in; options as for `tiles` cells |
+| `rect` | `box`, `color`, `opacity`, `radius`, `mask`, `fade` (a shade that dies away) |
 | `frame` | `box`, `pad`, `color`, `weight` pt, `radius` in |
 | `text` | `text`, `box`, `font` title/script/body or a font key, `size` pt, `color`, `align`, `valign`, `leading`, `tracking` em, `upper`, `vertical` |
 | `svg` | `box`, `svg` markup, `viewBox`, `color` (currentColor), `opacity` |

@@ -2,11 +2,14 @@
 
 Learned page by page from six of the studio's delivered albums: 264 spreads at 30x12, 32x12, 24x16 and 24x15; temple, church, haldi, reception and couple sessions. Learn the grammar, do not copy pages.
 
-## The core idea: tiles, not overlaps
+## The core idea: tiles and backgrounds
 
-Photos sit side by side in tight blocks with a hairline of white between them, like tiles. The outer edges of a block line up perfectly. Interest comes from **different tile sizes**, **one page framed against one page full**, and **white space**, never from photos lying on each other.
+Two ways to build a leaf, used side by side in every album:
 
-Photos over other sharp photos appear on only a handful of spreads in each album. The user has said they do not like it: **two spreads per album at most**, and none is fine.
+1. **Tiles.** Photos sit side by side in tight blocks with a hairline of white between them. The outer edges of a block line up, except where one tile leaves it on purpose. Interest comes from different tile sizes, a tile that breaks out at the top or foot, one page framed against one page full, and white space.
+2. **Photos on a background.** One photo becomes the scene, often across both pages: at full strength, darkened, melting away, pale or black and white. Sharp photos or tiles rest on its calm part.
+
+What the user does not want is sharp framed photos lying on other sharp framed photos: two spreads per album at most, and none is fine.
 
 ## Measured numbers
 
@@ -28,6 +31,9 @@ Couple photos of one scene often touch with **no gap at all**. Never mix nearly 
 6. **Strip.** A thin black and white strip of hands, bangles, thali or eyes between two rows, or along the foot of tall photos.
 7. **Colour field.** One page, half a page or a low half-height block in a colour from the clothes, with a framed photo on it.
 8. **Scale jump.** One very large photo and one small frame alone in white.
+9. **Broken frame.** One tile rises off the top or sinks off the foot, or tiles step like stairs and leave a white notch.
+
+These are page skeletons. The ideas that make a page creative are in `patterns.md`; choose from there first.
 
 ## Inside a block
 
@@ -38,7 +44,7 @@ Couple photos of one scene often touch with **no gap at all**. Never mix nearly 
 - Wide groups get wide tiles, single people tall ones. Never crop someone out of a family group to fill a tile.
 - One tile in a block may be black and white: a detail, a crowd, a quiet second. Not more than one or two.
 - One tile may be faded to carry a word or name.
-- On tall pages one tile may rise out of the block and run off the top edge.
+- One tile may rise out of the block and run off the top edge, or run off the foot.
 
 ## Colour, type, finish
 
@@ -59,10 +65,10 @@ Couple session (2 to 4 photos a spread) → home and family (5 to 10) → ritual
 | Paragraphs in tiny script or 5 to 6 pt text | One short line, 12 pt or more. Script 26 pt or more, never a paragraph |
 | Text over hands, foliage or patterned cloth | Text in empty sky, wall or paper |
 | Title, script and subtitle overlapping | One line of names, one small line, clear space between |
-| Framed photos on faint portraits, spread after spread | Plain white or a pale field; a faint portrait once at most |
+| The same pale background effect, spread after spread | Change the treatment: scene, melt, shade, pale, or plain white between |
 | Nearly identical frames side by side | One frame larger, or a wide next to a close-up |
 | Stock clip art such as lotus, mandala, watercolour blobs | A colour or line taken from this wedding |
 | The same photo used twice | Pick another |
-| Photos running across the fold | Every photo on one page |
+| Framed photos running across the fold | Framed photos on one page; only backgrounds cross |
 | Long runs of mosaics | A couple spread after every two |
 | Generic love quotes | A line about this day, or nothing |

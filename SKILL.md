@@ -19,7 +19,7 @@ First use on a computer: `cd S && npm install && node scripts/setup.mjs`. Needs 
 - **Exact leaves.** A leaf is one open spread (two facing pages). If the user says 15 leaves, make exactly 15, numbered 01 to 15, and every page of them shows photos. No intro, outro, title, blank, quote-only or thank-you leaf: leaf 01 starts straight away with the first event and the last leaf is the last event. No cover unless the user asks for one; a cover is then extra and not counted. The check blocks export on this.
 - **Fixed order.** Events follow the order in `references/storytelling.md`, never mixed or moved for effect.
 - Stop at both checkpoints and wait for the user's answer.
-- **The centre rule.** An open spread is two pages with a fold at x = 50. Every photo stays completely on one page. The exception is a designed crossing: something soft (faded, faint, or a black and white shape or band) that travels over the fold as the idea of the spread. One or two per album at most, not one recipe repeated. The middle stays calm and sharp photos keep to their own page. No face on the fold, ever. The check blocks export on this; never work around it.
+- **The centre rule.** An open spread is two pages with a fold at x = 50. Framed photos and tiles stay on one page. A **background** photo may cross the fold and lie under other photos: a scene over both pages, a pale or black and white photo, one that melts into paper or colour. Give it `"backdrop": true`. No face on the fold and no face covered, ever. The check blocks export on this; never work around it.
 - Look at every spread you render. Passing the checks does not make a spread good.
 
 ## Workflow
@@ -51,15 +51,15 @@ Read `references/storytelling.md`.
 `contact-sheets.mjs <album> --picks` writes `preview/selection.pdf`. Give the user the file, the event order, the photo count and leaves per event (they must add up to the number ordered), and anything doubtful (missing family groups, uncertain event names). Wait for approval.
 
 ### 5. Design
-Read `references/style-guide.md`, `references/layouts.md` and `references/typography-color.md`.
+Read `references/style-guide.md`, `references/patterns.md`, `references/layouts.md` and `references/typography-color.md`.
 For other functions use the matching section of `references/functions.md` as well.
-1. The style guide is the standard: a page that would look out of place in the studio's own albums is wrong. Write `work/plan.md` first: palette taken from the clothes and places, one font set, one recurring motif, and a line per spread giving event, energy (quiet, medium, busy), idea and photos.
+1. The style guide is the standard: a page that would look out of place in the studio's own albums is wrong. Write `work/plan.md` first: palette taken from the clothes and places, one font set, one recurring motif, and a line per spread giving event, energy (quiet, medium, busy), **pattern**, and photos. Choose the pattern from what the photos do (a gesture, a sequence, posed and laughing), not from how many there are. Never the same main pattern on two leaves in a row; at least 8 different ones in a 15-leaf album. If the line would read "photos in a grid", find a better idea.
 2. Make spreads in `work/spreads/`, named `01`, `02` ... up to the number ordered (`00-cover` and `99-cover-back` only if covers were asked for). Start from a layout or compose your own:
-   `node S/scripts/layouts.mjs list --photos 3`
+   `node S/scripts/layouts.mjs list --pattern rise --photos 5-8` (or `patterns` for all ideas)
    `node S/scripts/layouts.mjs use hero-facing-frame --album <album> --spread 05 --ids P0012,P0044 --text "Title|Line"`
 3. Build pages as tiles: tight blocks with aligned edges, one tile clearly larger, usually one page framed and the other full. For weddings aim for 5 to 8 photos on most spreads and more for families, with spreads of 1 to 3 between busy ones. Children's albums are calmer: 3 to 5.
-4. **Do not overlap photos.** At most two spreads in an album may have a photo lying on another, and none is fine. The check blocks more.
-5. Make about one spread in six your own composition (`"layout":"custom"`), using a `tiles` split sized to the photos, and do not repeat a layout within five spreads.
+4. **Layer with purpose.** Sharp photos on a background (scene, pale, faded, darkened) are welcome and a main source of creative leaves: about one leaf in three, each time a different idea. Sharp photos lying on other sharp photos are not wanted: at most two spreads, and the check blocks more.
+5. Make about one spread in six your own composition (`"layout":"custom"`), using a `tiles` split or a `mosaic` sized to the photos, with its `pattern` named, and do not repeat a layout within five spreads.
 
 ### 6. Render, look, fix
 - `node S/scripts/render.mjs <album> --only 01,02,03,04` then view each JPG in `preview/spreads/`. Add `--guides` to see the safe area and fold.

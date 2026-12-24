@@ -121,26 +121,46 @@ export function parseTiles(src) {
   const expr = () => { const rows = list('/', () => { const c = list('|', cell); return c.length === 1 ? c[0] : { w: 1, kids: { dir: 'x', list: c } }; }); return rows.length === 1 ? rows[0].kids && rows[0].w === 1 ? rows[0].kids : { dir: 'y', list: rows } : { dir: 'y', list: rows }; };
   const t = expr(); if (i < s.length) throw new Error(`tiles "${src}": cannot read "${s.slice(i)}"`); return t;
 }
+export const cellOptions = l => (l.kind === 'mosaic' ? l.cells.map(c => c[4] || {}) : Object.keys(l.cells || {}).sort((p, q) => p - q).map(k => l.cells[k]));
 export const countTiles = src => { const n = t => t.list.reduce((a, c) => a + (c.kids ? n(c.kids) : 1), 0); return n(parseTiles(src)); };
+const gapFor = (l, page) => l.gap ?? (page.h > page.w * 0.6 ? 0.04 : 0.09);
 function expandTiles(l, page) {
-  const b = boxToInches(l, page), gap = l.gap ?? (page.h > page.w * 0.6 ? 0.04 : 0.09), out = [], leaves = [], ids = l.ids || []; let taken = 0;
+  const b = boxToInches(l, page), gap = gapFor(l, page), out = [], leaves = [];
   const walk = (t, r) => { const along = t.dir === 'x' ? 'w' : 'h', pos = t.dir === 'x' ? 'x' : 'y', free = r[along] - gap * (t.list.length - 1), sum = t.list.reduce((a, c) => a + c.w, 0); let at = r[pos];
     for (const c of t.list) { const q = { ...r, [pos]: at, [along]: free * c.w / sum }; c.kids ? walk(c.kids, q) : leaves.push(q); at += q[along] + gap; } };
   walk(parseTiles(l.split), b);
-  const { kind, split, ids: _i, box, pad, gap: _g, cells, mat, matColor, ...rest } = l;
+  const { split, mat, matColor, round, ...own } = l;
   if (mat) out.push({ kind: 'rect', name: 'mat', color: matColor || '#ffffff', abs: { x: b.x - mat, y: b.y - mat, w: b.w + 2 * mat, h: b.h + 2 * mat } });
-  leaves.forEach((r, i) => {
-    const { inset = 0, label, ...own } = cells?.[i] || {}, photo = !own.kind || own.kind === 'photo', n = photo ? taken++ : null, abs = { x: r.x + inset, y: r.y + inset, w: r.w - 2 * inset, h: r.h - 2 * inset };
+  // round: only the outer corners of the block, so touching photos read as one piece
+  const at = (p, q) => Math.abs(p - q) < 0.01, cells = { ...l.cells };
+  if (round) leaves.forEach((r, i) => { const L = at(r.x, b.x), T = at(r.y, b.y), R = at(r.x + r.w, b.x + b.w), B = at(r.y + r.h, b.y + b.h); cells[i] = { corners: [L && T, R && T, R && B, L && B].map(v => (v ? round : 0)), ...cells[i] }; });
+  return [...out, ...placeCells(own, leaves, cells)];
+}
+// mosaic: stepped and pinwheel blocks that cannot be made by splitting a rectangle. cells: [[x, y, w, h, options], ...] in % of the
+// spread. Draw neighbours edge to edge; the usual gap is cut out wherever two cells touch.
+function expandMosaic(l, page) {
+  const g = gapFor(l, page) / 2, e = 0.15, C = l.cells, near = (a, b) => Math.abs(a - b) < e;
+  const cross = (a, b, p, s) => Math.min(a[p] + a[s], b[p] + b[s]) - Math.max(a[p], b[p]) > e;
+  const rects = C.map(c => { const n = C.filter(o => o !== c), L = n.some(o => near(o[0] + o[2], c[0]) && cross(c, o, 1, 3)), R = n.some(o => near(c[0] + c[2], o[0]) && cross(c, o, 1, 3)), T = n.some(o => near(o[1] + o[3], c[1]) && cross(c, o, 0, 2)), B = n.some(o => near(c[1] + c[3], o[1]) && cross(c, o, 0, 2));
+    const b = boxToInches({ box: c.slice(0, 4) }, page); return { x: b.x + (L ? g : 0), y: b.y + (T ? g : 0), w: b.w - (L ? g : 0) - (R ? g : 0), h: b.h - (T ? g : 0) - (B ? g : 0) }; });
+  return placeCells(l, rects, C.map(c => c[4] || {}));
+}
+function placeCells(l, rects, cells) {
+  const { kind, ids = [], box, pad, gap, cells: _c, ...rest } = l, out = []; let taken = 0;
+  rects.forEach((r, i) => {
+    const { inset = 0, label, ...own } = cells[i] || {}, photo = !own.kind || own.kind === 'photo', n = photo ? taken++ : null, abs = { x: r.x + inset, y: r.y + inset, w: r.w - 2 * inset, h: r.h - 2 * inset };
     out.push({ ...rest, kind: 'photo', id: photo ? ids[n] : undefined, slot: l.slot != null && photo ? l.slot + n : undefined, abs, ...own });
     if (label) out.push({ kind: 'text', font: 'title', size: 24, color: 'ink', align: 'center', valign: 'middle', leading: 1.2, ...label, abs: { x: abs.x + 0.1, y: abs.y, w: abs.w - 0.2, h: abs.h } });
   });
   return out;
 }
 
-// Pairs of photos lying on each other. Two soft crossings melting together do not count.
+// A background: a photo made to lie under others (backdrop), a pale one, or one that melts away.
+export const isBackground = l => !!l.backdrop || isGhost(l) || !!l.fade;
+// Pairs of sharp photos lying on each other. A photo on a background does not count.
 export function overlaps(layers) {
   const p = layers.filter(l => l.kind === 'photo'), out = [];
-  p.forEach((a, i) => p.slice(i + 1).forEach(b => { if (a.backdrop && b.backdrop) return;
+  p.forEach((a, i) => p.slice(i + 1).forEach(b => { if (isBackground(a)) return;
     const w = Math.min(a.at.x + a.at.w, b.at.x + b.at.w) - Math.max(a.at.x, b.at.x), h = Math.min(a.at.y + a.at.h, b.at.y + b.at.h) - Math.max(a.at.y, b.at.y); if (w > 0.05 && h > 0.05) out.push([a, b]); }));
   return out;
 }
@@ -150,7 +170,7 @@ export function resolve(album, spread) {
   const col = c => (c && pal[c]) || c;
   const layers = [];
   for (const raw of spread.layers || []) {
-    const list = raw.kind === 'grid' ? expandGrid(raw, page, album.photos) : raw.kind === 'tiles' ? expandTiles(raw, page) : [raw];
+    const list = raw.kind === 'grid' ? expandGrid(raw, page, album.photos) : raw.kind === 'tiles' ? expandTiles(raw, page) : raw.kind === 'mosaic' ? expandMosaic(raw, page) : [raw];
     for (const l0 of list) {
       const l = { ...l0, color: col(l0.color) };
       let b = l.abs || boxToInches(l, page);
@@ -188,7 +208,7 @@ export function cropFor(p, w, h, l = {}) {
 export function facesOnPage(p, l) {
   const c = cropFor(p, l.at.w, l.at.h, l), s = l.at.w / c.width;
   return mainFaces(p).map(f => {
-    const x = f.x * p.w, y = f.y * p.h, w = f.w * p.w, h = f.h * p.h;
+    const x = Math.max(0, f.x) * p.w, y = Math.max(0, f.y) * p.h, w = Math.min(1, f.x + f.w) * p.w - x, h = Math.min(1, f.y + f.h) * p.h - y; // a face already cut in the original is not the layout's fault
     const ix = Math.max(0, Math.min(x + w, c.left + c.width) - Math.max(x, c.left)), iy = Math.max(0, Math.min(y + h, c.top + c.height) - Math.max(y, c.top));
     return { x: l.at.x + (x - c.left) * s, y: l.at.y + (y - c.top) * s, w: w * s, h: h * s, cut: 1 - ix * iy / (w * h) };
   });
