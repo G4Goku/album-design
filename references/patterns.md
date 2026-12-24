@@ -2,7 +2,7 @@
 
 The ideas behind the studio's pages, recorded leaf by leaf from delivered albums. A pattern is a reason for a page to look the way it does; a layout is one example of it. Pick the pattern from the photos first, then a layout, then change its proportions to suit.
 
-`node S/scripts/layouts.mjs patterns` lists every pattern with its layouts. `list --pattern rise --photos 5-8` narrows it down. `aNN-...` is leaf NN of studio album A (24x16, 58 leaves, haldi to farewell, Hindu wedding); `bNN-...` is leaf NN of album B (30x12, 46 leaves, couple session to reception, Hindu wedding). For 30x12 and 32x12 start with album B, for 24x16 and 24x15 with album A. `[tall pages]` marks layouts made for the tall sizes; on wide pages check that single people still fit, or widen their tiles.
+`node S/scripts/layouts.mjs patterns` lists every pattern with its layouts. `list --pattern rise --photos 5-8` narrows it down. `aNN-...` is leaf NN of studio album A (24x16, 58 leaves, haldi to farewell, Hindu wedding); `bNN-...` is leaf NN of album B (30x12, 46 leaves, couple session to reception, Hindu wedding); `cNN-...` is leaf NN of album C (30x12, 60 leaves, engagement, sweet ceremony and church wedding, Christian). For 30x12 and 32x12 start with albums B and C, for 24x16 and 24x15 with album A. `[tall pages]` marks layouts made for the tall sizes; on wide pages check that single people still fit, or widen their tiles.
 
 ## The patterns
 
@@ -37,6 +37,14 @@ The ideas behind the studio's pages, recorded leaf by leaf from delivered albums
 | `mirror` | Both pages have exactly the same outer frame with different tiles inside | Families and blessings, 8 to 19 photos | Top, foot and side margins identical to the hairline; one page has a lead, the other is even |
 | `broken-cell` | One cell of a tight block holds a smaller photo standing in white, tinted paper or on a colour block | A quiet or tender photo inside a busy page | One per leaf. It is the photo to look at, not the weakest |
 | `tinted-paper` | The whole leaf in a very pale tint (lilac, pale blue) instead of white (`"bg":"soft"`) | One ceremony, to set it apart from the rest | Set `soft` from the clothes or sky. Keep it for that event only |
+| `triptych` | Three touching photos, the middle one taller and black and white, on a dark page | One person in three poses | Same outfit and place. The centre is the full figure; the name fits under it |
+| `pyramid` | One smaller photo centred above or below a wide one, white in both corners | Two groups of different size, posed and close | The small one is 55 to 60% as wide. Both share one centre line |
+| `gate` | Tall photos at both outer edges, a framed pair between them, one strip under the pair | Bride and groom arriving apart, two families | The two gate photos match in width and look inwards |
+| `pillar` | A slim bar of colour, 2 to 6% of the leaf wide, stands between photos or fills a row that is too short | Long ceremonies; it separates without another photo | One colour through the event. May carry vertical words |
+| `half-field` | A framed photo lies half on a colour field and half on white | A wide portrait or touching pair that needs a second beat | The field runs off top, foot and outer or inner side; its edge never meets a face |
+| `card` | A whole block with one thin white edge, on a page of colour | Decor and food, a small ceremony at home | `mat` 0.07 to 0.10 in on the `tiles` layer, field from the stage or cloth |
+| `glass` | A see-through band, white or black, over the foot or top of a photo carries the words | A title on a photo without empty space | 13 to 18% high, opacity 0.7 to 0.8, over ground or cloth, never over a face |
+| `rounded` | Softly rounded photos with wide even gaps (0.24 in) | Close family, children, home | One leaf or one short event, not mixed with hairline gaps |
 
 ## How the ideas are combined
 
@@ -102,6 +110,37 @@ A shorter album keeps this wave: open with a couple, never more than three dense
 
 Portraits interrupt the ceremony too (13, 15), not only the families. The densest leaves come just before the last, quiet one.
 
+## What album C teaches
+
+- **Colour is quiet and belongs to the event.** Grey and charcoal for the engagement, brown and gold for the evening ceremony, blush, sage and beige for church. One tone per leaf, and most leaves have none.
+- **The four-column leaf is the workhorse of a ceremony**: framed tall, three full height, three framed, two full. Neighbouring columns never have the same count and height.
+- **One wide group may run from the fold to the outer edge** with white above and below. It makes a large family photo feel large without cropping anyone.
+- **Rows that mirror each other** (wide, narrow, narrow over narrow, narrow, wide) turn six ordinary groups into a design.
+- **A middle row may shrink** and stand free in white, so a block of eight can breathe.
+- **One dense leaf gets one inset** in white on each page, usually the couple.
+- **The couple returns every four to eight leaves**, in one light, touching, mostly black and white, and never in the same layout twice.
+- **Macro strips** (eyes, hands, thali, bokeh) are cut 5:1 or flatter and lie between two rows.
+- **Three ceremonies, three openings.** Each event starts with a leaf of one to five photos: a portrait, decor on a card, or the bride with ring and bouquet.
+
+## Pace of album C
+
+| Leaves | Event | Main patterns |
+|---|---|---|
+| 02 to 07 | Engagement day: bride, family at home | triptych, rounded, strip, quilt |
+| 08 | Prayer before leaving | pillar |
+| 09 to 10 | Couple, arrival | touching, columns |
+| 11 to 16 | Church service, blessing, families | quilt, strip, tinted-paper, full |
+| 17 | Couple | scene |
+| 18 to 25 | Decor, welcome, candles, cake, families | quilt, columns, mirror |
+| 26 to 28 | Couple, homecoming, couple | twin-scale, quilt, glass |
+| 29 to 34 | Sweet ceremony in the evening | pyramid, card, quilt, columns |
+| 35 to 38 | Bride, bridesmaids, parents | band, strip, hang, rest |
+| 39 to 42 | Cars, arrival, start of the service | gate, columns, pillar, strip |
+| 43 to 45 | Couple, thali, ring | touching, pillar, underlay |
+| 46 to 50 | Veil, communion, couple, register, altar | touching, columns, underlay |
+| 51 to 56 | Hall, candles, cake, families | columns, half-field, pillar, band, quilt |
+| 57 to 61 | Couple, family, new home, couple, farewell | glass, full, broken-cell, half-field, band |
+
 ## Changed on purpose
 
-About 20 leaves of album A lay photos on a pale or wide background; they are stored that way (`underlay`, `scene`). Framed photos that crossed the fold by a few percent now end on it. A few sharp photos that lay on other sharp ones were moved to touch instead. Long paragraphs in tiny type became one short line or nothing. Clip art was left out. In album B the second large photo of leaf 42 ran across the fold and now starts on it, and words on strips got a dark shade behind them. Its run of eight family leaves is too long: put a couple leaf in after every two or three.
+About 20 leaves of album A lay photos on a pale or wide background; they are stored that way (`underlay`, `scene`). Framed photos that crossed the fold by a few percent now end on it. A few sharp photos that lay on other sharp ones were moved to touch instead. Long paragraphs in tiny type became one short line or nothing. Clip art was left out. In album B the second large photo of leaf 42 ran across the fold and now starts on it, and words on strips got a dark shade behind them. Its run of eight family leaves is too long: put a couple leaf in after every two or three. In album C two wide photos crossed the fold and now end on it, one framed photo that lay on another now hangs under it, and a name strip over a portrait needs a face-free lower third. Quotes in tiny type were left out.
