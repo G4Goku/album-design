@@ -7,7 +7,7 @@ A Claude Code skill that designs print-ready wedding albums from a folder of edi
 Needs Node 20 or newer, and Chrome or Edge. Clone into your Claude Code skills folder:
 
 ```
-git clone <repo-url> ~/.claude/skills/album-designer
+git clone https://github.com/G4Goku/album-design.git ~/.claude/skills/album-designer
 cd ~/.claude/skills/album-designer
 npm ci
 node scripts/setup.mjs
