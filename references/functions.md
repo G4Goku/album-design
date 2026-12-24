@@ -11,7 +11,7 @@ Customs differ by family, church and district. Use the lists to recognise what a
 | | Wedding | Small function |
 |---|---|---|
 | Hero | The couple | One child, one elder, one home. On nearly every spread, but not always large |
-| Length | 25 to 30 spreads | 8 to 15. Say so if the photos cannot fill what was ordered |
+| Length | 25 to 30 spreads | Exactly the number of leaves ordered; 8 to 15 is usual. The spread lists below are examples: merge or split steps to reach the number, keeping their order. Say so if the photos cannot fill it |
 | Peak | Several | One short rite, often minutes long. Give it 3 or 4 spreads |
 | Load | 4 to 7 photos | 3 to 5, with more empty paper |
 | Colour | Deep fields, gold | Pale fields; one deep field at most |
@@ -58,7 +58,7 @@ Usually the 28th day. Some families hold it on the 27th, and sources disagree on
 - **Look:** kasavu cream, leaf green, antique gold, lamp black used once. Morning light. Font set: Child, soft.
 - **Motif:** the black thread as one thin line that runs through the album, a betel leaf shape as a photo mask, the hammock curve of a cloth cradle.
 - **Layouts:** `child-name-page`, `child-whisper`, `child-cradle`, `child-generations`, `child-tiny-hands`, `rite-offering`, `rite-light`, `child-lullaby`.
-- **10 spreads:** quiet opener of hands or feet; bath and dressing; lamp and elders; the thread (hero); eyes and the black spot; whisper; name page; gold, honey and blessings; family groups; cradle and close.
+- **10 spreads:** first look, with hands and feet; bath and dressing; lamp and elders; the thread (hero); eyes and the black spot; whisper; name page; gold, honey and blessings; family groups; cradle.
 
 Place the name page after the whisper, so that the album reveals the name when the family did. The cover may still carry it.
 
@@ -87,7 +87,7 @@ A year album goes by month, not by event. Months 1 to 3: hands, feet, sleep, one
 - **Must have:** both parents in the frame with the child, grandparents, siblings, one imperfect funny photo, the cake.
 - **Good ideas:** the same pose at the start and the end; all twelve monthly photos on one spread; one toy or cloth beside the child in every season; a photo from the pregnancy near the start.
 - **Look:** sample two colours from the party and use them small. Black and white on its own page when the rest is very colourful. A theme party already shouts, so use plain white paper and square grids.
-- **Layouts:** `child-months`, `child-then-now`, `grid-hero-left`, `seq-quartet`, `stack-river`, `gather-table`, `child-lullaby`.
+- **Layouts:** `child-months`, `child-then-now`, `grid-hero-left`, `seq-quartet`, `tile-two-frames`, `gather-table`, `child-lullaby`.
 - **Party order:** decor before the guests, entry, games, cake, first taste, families, gifts, asleep.
 
 ## First Holy Communion
@@ -97,7 +97,7 @@ White dress or suit; procession; candles; renewal of baptism promises; receiving
 - The child is seven or older: let the album show personality, not only prayer. Two or three spreads of portraits outside.
 - If there is a baptism photo, use `child-then-now`.
 - **Look:** as for baptism, but crisper: white, grey, one flower colour.
-- **Layouts:** `opener-title-hero`, `shape-arch`, `rite-light`, `rite-sponsors`, `family-lead`.
+- **Layouts:** `hero-facing-frame`, `shape-arch`, `rite-light`, `rite-sponsors`, `family-lead`.
 
 ## Vidyarambham (ezhuthiniruthu)
 
@@ -114,11 +114,11 @@ Often the seventh month; the fifth or ninth in some families. Sandal and turmeri
 - **Hero:** bangles on both arms, hands on the belly, mother and daughter together.
 - Crop with respect: use the bare belly only from photos that the family chose.
 - **Look:** glass green and red from the bangles against plain paper; soft window light for couple portraits.
-- **Layouts:** `hero-facing-frame`, `rite-offering`, `cross-melt`, `child-generations`, `gather-blessings`. Leave the last page open: "to be continued" belongs to the baby album.
+- **Layouts:** `hero-facing-frame`, `rite-offering`, `cross-melt`, `child-generations`, `gather-blessings`.
 
 ## Engagement and betrothal
 
-Design it as one chapter of a wedding, 10 to 15 spreads: arrivals of both families; elders exchange or read the date; church betrothal or stage; rings; cake; couple portraits; families. Give the two families equal space, facing each other. Do not use the wedding album's opener or palette, so that the two albums differ on the shelf.
+Design it as one chapter of a wedding, 10 to 15 spreads: arrivals of both families; elders exchange or read the date; church betrothal or stage; rings; cake; couple portraits; families. Give the two families equal space, facing each other. Do not use the wedding album's first layout or palette, so that the two albums differ on the shelf.
 
 ## 60th, 84th and anniversaries
 

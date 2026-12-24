@@ -1,9 +1,13 @@
 // Print and design rules. Errors block export; warnings need a look.
+import fs from 'node:fs';
+import path from 'node:path';
 import sharp from 'sharp';
-import { resolve, mainFaces, facesOnPage, cropFor, isGhost, isCover, SCRIPT_FONTS, TYPES, pool } from './lib.mjs';
+import { resolve, mainFaces, facesOnPage, cropFor, isGhost, isCover, SCRIPT_FONTS, TYPES, overlaps, readJSON, pool } from './lib.mjs';
 import { renderLayers, flatten } from './engine.mjs';
 const lum = (r, g, b) => { const f = v => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
 const over = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+
+const resolveIds = s => (s.layers || []).flatMap(l => l.kind === 'photo' ? [l.id] : l.ids || []).filter(Boolean);
 
 export async function checkAlbum(album, spreads, { whole = true } = {}) {
   const out = [], add = (s, level, rule, msg) => out.push({ spread: s, level, rule, msg }), used = new Map();
@@ -34,9 +38,10 @@ export async function checkAlbum(album, spreads, { whole = true } = {}) {
           if (f.cut >= 0.98) continue;
           if (!isCover(s) && f.x < mid + album.gutterSafe && f.x + f.w > mid - album.gutterSafe) (f.x < mid + 0.1 && f.x + f.w > mid - 0.1 ? e : w)('face-gutter', `${l.id}: a face ${f.x < mid + 0.1 && f.x + f.w > mid - 0.1 ? 'sits on' : 'is close to'} the centre fold`);
           if (f.cut <= 0.1 && (f.x < 0.15 || f.y < 0.15 || f.x + f.w > page.w - 0.15 || f.y + f.h > page.h - 0.15)) e('face-trim', `${l.id}: a face is in the trim zone`);
+          const vx = Math.max(f.x, l.at.x), vy = Math.max(f.y, l.at.y), seen = { x: vx, y: vy, w: Math.min(f.x + f.w, l.at.x + l.at.w) - vx, h: Math.min(f.y + f.h, l.at.y + l.at.h) - vy }; // only the visible part can be covered
           for (const t of L.slice(i + 1)) {
             const b = t.kind === 'text' ? t.ink : t.kind === 'photo' || t.kind === 'rect' ? t.at : null; if (!b || (t.opacity ?? 1) < 0.15) continue;
-            if (over(f, b) > 0.1 * f.w * f.h) e('face-covered', `${l.id}: a face is covered by ${t.kind === 'text' ? `text "${t.text.slice(0, 20)}"` : t.id || t.kind}`);
+            if (over(seen, b) > 0.1 * f.w * f.h) e('face-covered', `${l.id}: a face is covered by ${t.kind === 'text' ? `text "${t.text.slice(0, 20)}"` : t.id || t.kind}`);
           }
         }
       }
@@ -56,17 +61,29 @@ export async function checkAlbum(album, spreads, { whole = true } = {}) {
       }
     }
     areas.sort((p, q) => q - p);
-    if (areas.length > 1 && areas[0] < areas[1] * 1.4 && !/grid|family|sequence|seq|pair|stack/.test(`${s.layout} ${s.group || ''} ${s.tags || ''}`)) w('no-hero', `largest photo is only ${(areas[0] / areas[1]).toFixed(1)}x the next; no clear hero`);
+    if (areas.length > 1 && areas[0] < areas[1] * 1.4 && !/grid|family|sequence|seq|pair|tile/.test(`${s.layout} ${s.group || ''} ${s.tags || ''}`)) w('no-hero', `largest photo is only ${(areas[0] / areas[1]).toFixed(1)}x the next; no clear hero`);
   });
   for (const [id, u] of used) u.sort((p, q) => p.s.localeCompare(q.s)); for (const [id, u] of used) if (u.length > 1) add(u.at(-1).s, u.slice(1).every(x => x.repeat) || u.filter(x => !x.repeat).length <= 1 ? 'warn' : 'error', 'photo-repeated', `${id} is used ${u.length} times (spreads ${u.map(x => x.s).join(', ')})`);
   if (whole) {
     const inner = spreads.filter(s => !isCover(s));
+    // The user orders a number of leaves (open spreads) and gets exactly that many, all with photos: no intro, outro or cover on top.
+    if (!(Number.isInteger(album.leaves) && album.leaves > 0)) add('album', 'warn', 'leaves-not-set', `album.json has no "leaves"; ask the user how many and set it (now ${inner.length})`);
+    else if (inner.length !== album.leaves) add('album', 'error', 'leaf-count', `${inner.length} leaves made, ${album.leaves} ordered; ${inner.length < album.leaves ? 'add ' + (album.leaves - inner.length) : 'remove ' + (inner.length - album.leaves)}`);
+    if (!album.covers && inner.length < spreads.length) add('album', 'error', 'cover-not-ordered', 'there is a cover but the user did not ask for one; delete the cover file, or set "covers": true if they did');
+    for (const s of inner) { let r; try { r = resolve(album, s); } catch { continue; } const m = r.page.w / 2, ph = r.layers.filter(l => l.kind === 'photo' && !isGhost(l));
+      if (!ph.length) add(s.id, 'error', 'no-photo-leaf', 'this leaf has no photo; every leaf must show photos'); else for (const [side, on] of [['left', ph.some(l => l.at.x < m - 0.5)], ['right', ph.some(l => l.at.x + l.at.w > m + 0.5)]]) if (!on) add(s.id, 'error', 'blank-page', `the ${side} page has no photo; every page must show photos`); }
+    const pf = path.join(album.dir, 'work', 'picks.json'); if (fs.existsSync(pf)) {
+      const events = readJSON(pf).events || [], at = {}; events.forEach((e, i) => { if (!e.rest) for (const p of e.photos) at[p.id] = i; }); let last = -1;
+      for (const s of inner) { const e = resolveIds(s).map(id => at[id]).filter(n => n != null); if (!e.length) continue; if (Math.min(...e) < last) add(s.id, 'error', 'event-order', `"${events[Math.min(...e)].name}" comes after "${events[last].name}" has started; keep events in order`); last = Math.max(last, ...e); }
+    }
     inner.forEach((s, i) => { const j = inner.slice(Math.max(0, i - 5), i).findLast(q => q.layout && q.layout === s.layout && s.layout !== 'custom'); if (j) add(s.id, 'warn', 'layout-repeated', `layout "${s.layout}" was used on spread ${j.id}; within five spreads`); });
-    const goal = TYPES[album.type], real = s => (s.layers || []).reduce((n, l) => n + (l.kind === 'photo' ? 1 : l.kind === 'grid' ? (l.ids || []).length : 0), 0), avg = inner.reduce((n, s) => n + real(s), 0) / (inner.length || 1);
-    if (inner.length >= 8 && avg < goal.avg) add('album', 'warn', 'few-photos', `average ${avg.toFixed(1)} photos per spread; aim for ${goal.avg} or more, using stacked layouts`);
-    const stacked = s => { const p = resolve(album, s).layers.filter(l => l.kind === 'photo'); return p.some((a, i) => p.slice(i + 1).some(b => over(a.at, b.at) > 0.1 * b.at.w * b.at.h)); }, st = inner.filter(stacked).length;
-    if (inner.length >= 8 && st / inner.length < goal.stacks) add('album', 'warn', 'few-stacks', `${st} of ${inner.length} spreads stack photos; aim for ${Math.round(goal.stacks * 100)}% or more`);
-    const own = inner.filter(s => !s.layout || s.layout === 'custom').length; if (inner.length >= 8 && own / inner.length < 0.25) add('album', 'warn', 'originality', `${own} of ${inner.length} spreads are new compositions; aim for a quarter or more`);
+    const goal = TYPES[album.type], real = s => (s.layers || []).reduce((n, l) => n + (l.kind === 'photo' ? 1 : l.kind === 'grid' || l.kind === 'tiles' ? (l.ids || []).length : 0), 0), avg = inner.reduce((n, s) => n + real(s), 0) / (inner.length || 1);
+    if (inner.length >= 8 && avg < goal.avg) add('album', 'warn', 'few-photos', `average ${avg.toFixed(1)} photos per spread; aim for ${goal.avg} or more, using tiled layouts`);
+    // Overlapping photos are a rare accent in the studio's albums: two spreads at most.
+    const lying = [], crossing = []; for (const s of inner) { let r; try { r = resolve(album, s); } catch { continue; } if (overlaps(r.layers).length) lying.push(s.id); if (r.layers.some(l => l.kind === 'photo' && l.at.x < r.page.w / 2 - 0.03 && l.at.x + l.at.w > r.page.w / 2 + 0.03)) crossing.push(s.id); }
+    if (lying.length > album.maxOverlaps) add('album', 'error', 'too-many-overlaps', `photos lie on other photos on ${lying.length} spreads (${lying.join(', ')}); the limit is ${album.maxOverlaps} in an album. Rebuild the others as tiles`);
+    if (crossing.length > 2) add('album', 'warn', 'too-many-crossings', `a soft photo crosses the fold on ${crossing.length} spreads (${crossing.join(', ')}); keep it to one or two`);
+    const own = inner.filter(s => !s.layout || s.layout === 'custom').length; if (inner.length >= 8 && own / inner.length < 0.15) add('album', 'warn', 'originality', `${own} of ${inner.length} spreads are your own compositions; aim for about one in six, still built from tiles`);
   }
   const o = { error: 0, warn: 1 }; return out.sort((p, q) => o[p.level] - o[q.level] || p.spread.localeCompare(q.spread));
 }

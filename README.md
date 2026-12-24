@@ -20,12 +20,12 @@ node scripts/setup.mjs
 | To change | Edit |
 |---|---|
 | Workflow, questions, checkpoints | `SKILL.md` |
-| Studio taste, story order, fonts, print notes | `references/` |
+| Studio style (tiles, margins, gaps), story order, fonts, print notes | `references/` |
 | Other functions: order, must-have photos, look | `references/functions.md` |
 | Function types and their targets | `TYPES` in `scripts/lib.mjs` |
 | Starter layouts | `layouts/*.json` |
 | Print and design checks | `scripts/checks.mjs` |
-| Crop, bleed and grid maths | `scripts/lib.mjs` |
+| Crop, bleed, grid and tile maths | `scripts/lib.mjs` |
 | Drawing photos, text and shapes | `scripts/engine.mjs` |
 | Sorting, near-duplicates | `scripts/ingest.mjs` |
 | Face detection, also for babies lying down | `scripts/faces.mjs` |

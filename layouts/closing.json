@@ -1,4 +1,0 @@
-[
- {"name":"closing-walk-away","use":"Last spread: photo fades towards the fold, one soft line on an empty right page","layers":[{"kind":"photo","box":[0,0,50,100],"fade":{"side":"right","size":30}},{"kind":"text","box":[58,40,34,20],"text":"and so it begins","font":"script","size":61,"color":"accent","align":"center","valign":"middle"}]},
- {"name":"closing-small","use":"Last spread, very quiet: a small centred photo on the right, blank left page","layers":[{"kind":"photo","box":[50,20,50,54],"pad":[4,0,4,0]},{"kind":"text","box":[60,80,30,8],"text":"Thank you for being part of our day.","font":"body","size":13,"color":"ink","align":"center","leading":1.7}]}
-]

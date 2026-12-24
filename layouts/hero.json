@@ -1,7 +1,5 @@
 [
  {"name":"hero-facing-frame","use":"Studio signature: full page portrait facing a smaller framed photo with wide margins","layers":[{"kind":"photo","box":[0,0,50,100]},{"kind":"photo","box":[50,0,50,100],"pad":[2.4,1.6,2.4,1.6]}]},
- {"name":"hero-page-stack","use":"Hero fills the left page; two photos overlap at one corner on the right","layers":[{"kind":"photo","box":[0,0,50,100]},{"kind":"photo","box":[55,8,29,58]},{"kind":"photo","box":[72,56,22,36],"mat":0.09}]},
- {"name":"hero-ghost-inset","use":"Faint oversized portrait behind one matted photo, facing a full page","layers":[{"kind":"photo","box":[0,0,50,86],"opacity":0.24},{"kind":"photo","box":[0,0,50,100],"pad":[2.6,2.4,2.6,2.4],"mat":0.09},{"kind":"photo","box":[50,0,50,100]}]},
  {"name":"hero-deep-mat","bg":"deep","use":"Two pages on a deep colour from the clothes: framed left, full bleed right","layers":[{"kind":"photo","box":[0,0,50,100],"pad":[1.5,1.2,1.5,1.2]},{"kind":"photo","box":[50,0,50,100]}]},
  {"name":"hero-cinema","bg":"#0f0d0c","use":"Night or low key: near black, one large frame and three small ones, one line of text","layers":[{"kind":"photo","box":[0,12,50,74]},{"kind":"grid","box":[50,12,50,74],"rows":[1,2],"gap":0.06,"pad":[0.06,0,0,0],"rowHeights":[1.4,1]},{"kind":"text","box":[56,89,34,7],"text":"one line, quietly","font":"body","size":13,"color":"#e9e3da","valign":"middle"}]}
 ]

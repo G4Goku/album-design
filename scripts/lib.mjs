@@ -35,10 +35,10 @@ export const FONTS = {
 };
 export const SCRIPT_FONTS = new Set(['pinyon', 'allura', 'parisienne', 'monsieur', 'dehaviland']);
 
-// Function types. avg and stacks are the album-level targets: small, quiet functions need less on a page than a wedding.
+// Function types. avg is the album-level target for photos per spread: small, quiet functions need less on a page than a wedding.
 export const TYPES = {
-  wedding: { avg: 4, stacks: 0.3 }, engagement: { avg: 4, stacks: 0.3 }, birthday: { avg: 4, stacks: 0.3 }, anniversary: { avg: 4, stacks: 0.25 }, housewarming: { avg: 4, stacks: 0.25 }, function: { avg: 4, stacks: 0.25 },
-  baptism: { avg: 3, stacks: 0.2 }, naming: { avg: 3, stacks: 0.2 }, choroonu: { avg: 3, stacks: 0.2 }, baby: { avg: 3, stacks: 0.2 }, communion: { avg: 3, stacks: 0.2 }, vidyarambham: { avg: 3, stacks: 0.2 }, maternity: { avg: 2.5, stacks: 0.15 },
+  wedding: { avg: 5 }, engagement: { avg: 4 }, birthday: { avg: 4 }, anniversary: { avg: 4 }, housewarming: { avg: 4 }, function: { avg: 4 },
+  baptism: { avg: 3 }, naming: { avg: 3 }, choroonu: { avg: 3 }, baby: { avg: 3 }, communion: { avg: 3 }, vidyarambham: { avg: 3 }, maternity: { avg: 2.5 },
 };
 export const CHILD_TYPES = new Set(['baptism', 'naming', 'choroonu', 'baby', 'birthday']);
 
@@ -46,7 +46,7 @@ export function loadAlbum(dir) {
   dir = path.resolve(dir);
   const f = path.join(dir, 'album.json');
   if (!fs.existsSync(f)) throw new Error(`No album.json in ${dir}`);
-  const album = { bleed: 0.125, safe: 0.5, gutterSafe: 0.5, ...readJSON(f), dir };
+  const album = { bleed: 0.125, safe: 0.5, gutterSafe: 0.5, maxOverlaps: 2, ...readJSON(f), dir };
   album.type ??= 'wedding'; if (!TYPES[album.type]) throw new Error(`album.json type "${album.type}" is unknown. Use one of: ${Object.keys(TYPES).join(', ')}`);
   album.palette = { paper: '#ffffff', ink: '#2b2622', accent: '#8a6a3b', deep: '#4a0e0c', soft: '#ece5dc', ...album.palette };
   album.fonts = { title: 'italiana', script: 'pinyon', body: 'poppins-light', ...album.fonts };
@@ -110,12 +110,47 @@ function expandGrid(l, page, photos) {
   return out;
 }
 
+// tiles: one block of photos split like the studio's pages. "/" puts parts under each other, "|" side by side, a number is
+// the share of the space, brackets split a part again: "2/1(1|1|1)" is one large photo over three small ones.
+export function parseTiles(src) {
+  const s = String(src).replace(/\s+/g, ''); let i = 0;
+  const list = (sep, next) => { const out = [next()]; while (s[i] === sep) { i++; out.push(next()); } return out; };
+  const cell = () => { const m = /^\d*\.?\d+/.exec(s.slice(i)); if (m) i += m[0].length; const n = { w: m ? Number(m[0]) : 1 };
+    if (s[i] === '(') { i++; n.kids = expr(); if (s[i++] !== ')') throw new Error(`tiles "${src}": bracket not closed`); } else if (!m) throw new Error(`tiles "${src}": number expected at position ${i + 1}`);
+    if (!(n.w > 0)) throw new Error(`tiles "${src}": sizes must be above 0`); return n; };
+  const expr = () => { const rows = list('/', () => { const c = list('|', cell); return c.length === 1 ? c[0] : { w: 1, kids: { dir: 'x', list: c } }; }); return rows.length === 1 ? rows[0].kids && rows[0].w === 1 ? rows[0].kids : { dir: 'y', list: rows } : { dir: 'y', list: rows }; };
+  const t = expr(); if (i < s.length) throw new Error(`tiles "${src}": cannot read "${s.slice(i)}"`); return t;
+}
+export const countTiles = src => { const n = t => t.list.reduce((a, c) => a + (c.kids ? n(c.kids) : 1), 0); return n(parseTiles(src)); };
+function expandTiles(l, page) {
+  const b = boxToInches(l, page), gap = l.gap ?? (page.h > page.w * 0.6 ? 0.04 : 0.09), out = [], leaves = [], ids = l.ids || []; let taken = 0;
+  const walk = (t, r) => { const along = t.dir === 'x' ? 'w' : 'h', pos = t.dir === 'x' ? 'x' : 'y', free = r[along] - gap * (t.list.length - 1), sum = t.list.reduce((a, c) => a + c.w, 0); let at = r[pos];
+    for (const c of t.list) { const q = { ...r, [pos]: at, [along]: free * c.w / sum }; c.kids ? walk(c.kids, q) : leaves.push(q); at += q[along] + gap; } };
+  walk(parseTiles(l.split), b);
+  const { kind, split, ids: _i, box, pad, gap: _g, cells, mat, matColor, ...rest } = l;
+  if (mat) out.push({ kind: 'rect', name: 'mat', color: matColor || '#ffffff', abs: { x: b.x - mat, y: b.y - mat, w: b.w + 2 * mat, h: b.h + 2 * mat } });
+  leaves.forEach((r, i) => {
+    const { inset = 0, label, ...own } = cells?.[i] || {}, photo = !own.kind || own.kind === 'photo', n = photo ? taken++ : null, abs = { x: r.x + inset, y: r.y + inset, w: r.w - 2 * inset, h: r.h - 2 * inset };
+    out.push({ ...rest, kind: 'photo', id: photo ? ids[n] : undefined, slot: l.slot != null && photo ? l.slot + n : undefined, abs, ...own });
+    if (label) out.push({ kind: 'text', font: 'title', size: 24, color: 'ink', align: 'center', valign: 'middle', leading: 1.2, ...label, abs: { x: abs.x + 0.1, y: abs.y, w: abs.w - 0.2, h: abs.h } });
+  });
+  return out;
+}
+
+// Pairs of photos lying on each other. Two soft crossings melting together do not count.
+export function overlaps(layers) {
+  const p = layers.filter(l => l.kind === 'photo'), out = [];
+  p.forEach((a, i) => p.slice(i + 1).forEach(b => { if (a.backdrop && b.backdrop) return;
+    const w = Math.min(a.at.x + a.at.w, b.at.x + b.at.w) - Math.max(a.at.x, b.at.x), h = Math.min(a.at.y + a.at.h, b.at.y + b.at.h) - Math.max(a.at.y, b.at.y); if (w > 0.05 && h > 0.05) out.push([a, b]); }));
+  return out;
+}
+
 export function resolve(album, spread) {
   const page = pageSize(album, spread), pal = album.palette || {};
   const col = c => (c && pal[c]) || c;
   const layers = [];
   for (const raw of spread.layers || []) {
-    const list = raw.kind === 'grid' ? expandGrid(raw, page, album.photos) : [raw];
+    const list = raw.kind === 'grid' ? expandGrid(raw, page, album.photos) : raw.kind === 'tiles' ? expandTiles(raw, page) : [raw];
     for (const l0 of list) {
       const l = { ...l0, color: col(l0.color) };
       let b = l.abs || boxToInches(l, page);

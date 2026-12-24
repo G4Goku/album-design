@@ -1,5 +1,5 @@
 [
  {"name":"shape-circle","bg":"soft","use":"One large circle crossing the page edge with two small frames; for blessing or ring moments","layers":[{"kind":"photo","box":[52,-3,48,106],"pad":[1,0,0,0],"mask":"circle"},{"kind":"photo","box":[5,14,18,72]},{"kind":"photo","box":[25,30,17,40],"bw":true}]},
  {"name":"shape-arch","use":"Temple or church arches: two arched windows beside one large photo","layers":[{"kind":"photo","box":[5,20,19,68],"mask":"arch"},{"kind":"photo","box":[27,8,19,80],"mask":"arch"},{"kind":"photo","box":[54,8,41,80],"radius":0.1}]},
- {"name":"shape-sweep","use":"Left page photo with a soft curved edge, two photos and one line on the right","layers":[{"kind":"photo","box":[0,0,50,100],"mask":"M0 0H84C104 30 72 66 98 100H0Z"},{"kind":"photo","box":[56,10,38,50]},{"kind":"photo","box":[76,54,18,36],"mat":0.09},{"kind":"text","box":[55,68,18,16],"text":"with love","font":"script","size":50,"color":"accent","valign":"middle"}]}
+ {"name":"shape-sweep","use":"Left page photo with a soft curved edge, two photos and one line on the right","layers":[{"kind":"photo","box":[0,0,50,100],"mask":"M0 0H84C104 30 72 66 98 100H0Z"},{"kind":"photo","box":[56,10,38,48]},{"kind":"photo","box":[76,61,18,31]},{"kind":"text","box":[55,68,18,16],"text":"with love","font":"script","size":50,"color":"accent","valign":"middle"}]}
 ]

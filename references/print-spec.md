@@ -26,6 +26,6 @@ Set `bleed`, `bleedConfirmed`, `safe`, `gutterSafe` and `coverSize` in album.jso
 
 ## What the check blocks
 
-Photos crossing the fold (except a soft, designed crossing), under 200 DPI (warns under 300), faces on the fold, cropped, covered or in the trim zone, text near the edge or across the fold, text too small, hidden or low in contrast, a photo used twice, empty slots, unknown fonts.
+A wrong number of leaves, a leaf or page without photos, events out of order, a cover nobody ordered, more than two spreads with photos lying on other photos, photos crossing the fold (except a soft, designed crossing), under 200 DPI (warns under 300), faces on the fold, cropped, covered or in the trim zone, text near the edge or across the fold, text too small, hidden or low in contrast, a photo used twice, empty slots, unknown fonts.
 
 It cannot judge colour on paper. Suggest one test print before the full order, especially for dark spreads.

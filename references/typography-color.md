@@ -15,7 +15,7 @@
 
 `cormorant-italic` suits single lines. `malayalam` (Manjari) sets Malayalam, and `malayalam-hand` (Chilanka) sets it in a handwritten style that suits a child's name; ask the user to check the wording.
 
-Sizes for a 12 inch high page: names on a cover 48 to 80 pt, openers 44 to 80, script 36 to 70, small lines 12 to 16. Minimums enforced by the check: 9 pt, script 18 pt. Capitals only for one short line, with tracking 0.15 to 0.3. Never set script in capitals.
+Sizes for a 12 inch high page: names on a cover 48 to 80 pt, names or titles on a page 28 to 60, script 36 to 70, small lines 12 to 16. Minimums enforced by the check: 9 pt, script 18 pt. Capitals only for one short line, with tracking 0.15 to 0.3. Never set script in capitals.
 
 ## Colour
 

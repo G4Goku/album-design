@@ -1,0 +1,5 @@
+[
+ {"name":"overlap-soft-crossing","use":"Tall photo left, a soft black and white detail drifting across the fold, a framed photo on its empty end","layers":[{"kind":"photo","box":[0,0,30.5,100]},{"kind":"photo","box":[30.5,0,44,100],"backdrop":true,"bw":true,"cropOK":true,"fade":{"side":"right","size":45}},{"kind":"photo","box":[53.5,14,43.3,72]}]},
+ {"name":"overlap-calm-photo","use":"A framed pair on the empty part of one full page photo: still water, a plain wall, dark trees. Only when that part is really empty","layers":[{"kind":"photo","box":[0,0,50,100]},{"kind":"photo","box":[50,0,50,100]},{"kind":"tiles","box":[50,0,50,100],"pad":[1.4,1.6,1.4,1.6],"split":"1|1","gap":0.06}]},
+ {"name":"overlap-faint-portrait","use":"Full page photo; opposite one matted photo over a very faint portrait","layers":[{"kind":"photo","box":[0,0,50,100]},{"kind":"photo","box":[50,0,50,88],"opacity":0.22},{"kind":"photo","box":[50,0,50,100],"pad":[2.6,2.4,2.6,2.2],"mat":0.08}]}
+]

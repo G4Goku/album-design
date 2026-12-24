@@ -9,18 +9,34 @@ Use the photos' own time and folders. These lists help name what you see; custom
 - **Hindu (Kerala):** save-the-date; haldi or mehndi with family; bride and groom getting ready; elders' blessings; arrival and welcome of the groom's party; lamp and mandapam details; thalikettu; garlands; sindoor; pudamuri; walking round the lamp or fire; families on stage; sadya; farewell; grihapravesham with the lamp; reception.
 - **Christian:** save-the-date; eve celebration (madhuram veppu); prayer and blessing at home; car and arrival; church outside and in; Mass; rings where used; minnu; manthrakodi; register; clergy and family at the altar; couple portraits; reception entry, cake, wine; stage families; welcome home.
 - **Muslim:** mehndi; bride and groom getting ready; nikah; mahr; seeing each other after; oppana or music; families; walima or salkaram.
-- **Interfaith or two ceremonies:** give each its own opener and equal weight.
+- **Interfaith or two ceremonies:** give both equal weight.
 
 Couple portraits may leave strict time order: use them as pauses between busy events. Keep rituals in true order.
 
+## Leaves per event
+
+The number ordered is fixed. Share it out before designing, in this order, which is the order of the studio's albums:
+
+| Leaves ordered | 15 | 20 | 25 | 30 |
+|---|---|---|---|---|
+| 1. Couple session, save-the-date | 2 | 3 | 4 | 5 |
+| 2. Haldi, mehndi, eve or engagement | 2 | 2 | 3 | 4 |
+| 3. Getting ready, home, prayer, blessings | 1 | 2 | 2 | 3 |
+| 4. Ceremony, step by step | 4 | 5 | 6 | 7 |
+| 5. Couple portraits of the day | 1 | 2 | 2 | 2 |
+| 6. Families on stage | 3 | 3 | 4 | 5 |
+| 7. Reception, farewell, welcome home | 2 | 3 | 4 | 4 |
+
+An event that was not photographed gives its leaves to the ceremony first, then families. For other numbers scale the nearest column. Shift a leaf or two when the photos clearly need it, but the total never changes. If there are too many photos, use fuller tile leaves (8 to 13); if too few, say so at checkpoint 1 instead of padding with repeats or empty leaves.
+
 ## Rhythm
 
-- Open quiet, close quiet. The last spread should feel like leaving.
+- No opening or closing leaf. Leaf 01 is a strong photo leaf of the first event; the last leaf is the last event, with its photos. A title may sit small on an event's first photo leaf, never on a leaf of its own.
 - After two busy spreads (7 photos or more) comes a quiet one (1 or 2 photos).
-- Each event: opener, build, peak on the largest photo, release.
+- Each event: place or first look, build, peak on the largest photo, release.
 - Give the peak ritual (thali, minnu, nikah) a hero spread and the step-by-step frames next to it.
-- Guide for a full wedding of 25 to 30 spreads: couple session 4 to 6, pre-wedding event 3 to 5, getting ready 2 to 3, ceremony 6 to 8, family 4 to 6, reception 3 to 5. Follow the photos when they disagree.
-- Typical load: 4 to 7 photos per spread, often stacked. Quiet spreads 1 to 3. Family stages, dance and food 8 to 18. An album average under 4 raises a warning.
+- Leaves per event: see the table below.
+- Typical load: 5 to 8 photos per spread, set as tiles. Quiet spreads 1 to 3. Family stages, dance and food 8 to 18. A wedding average under 5 raises a warning.
 
 ## Choosing photos
 
