@@ -8,6 +8,7 @@ Drawn from six of the studio's delivered albums (30x12, 24x16, 24x15 and 32x12; 
 - **Full page facing a small frame.** The signature move: an emotional close-up on one page, a wider and calmer frame of the same moment on the other.
 - **Colour fields from the clothes.** Maroon, forest green, navy, slate, taupe, blush. A solid page, or a half-height block tucked behind an offset photo. One field colour per chapter.
 - **Ghosts.** A faint oversized portrait or detail behind a framed photo or a small grid. Works with bright, simple photos; dark ones turn to flat grey.
+- **Soft crossing.** A tall photo on the left, a high-key black and white detail such as a hand drifting across the fold and fading out, a sharp framed photo stacked on the right page. This is the only way a photo crosses the fold.
 - **Tall columns.** Three or four full-height frames edge to edge for couple sessions, often one in black and white.
 - **Detail bands.** A black and white strip of hands, bangles, eyes or jewellery between or under colour photos.
 - **Soft fades** of a photo into paper, mainly on covers and beach or studio light.
@@ -27,6 +28,6 @@ Drawn from six of the studio's delivered albums (30x12, 24x16, 24x15 and 32x12; 
 | Two nearly identical frames side by side | One frame larger, or a wide next to a close-up |
 | Stock clip art such as lotus, mandala, watercolour blobs | A motif from this wedding: a border pattern colour, an arch, a garland line |
 | The same photo used twice | Pick another |
-| Heads or key hands lost in the fold | Shift the crop or the box |
+| Photos running across the fold, heads or hands lost in it | Every photo on one page; only a soft backdrop may cross |
 | Long runs of mosaics | Break after two busy spreads |
 | Generic love quotes | A line about this day, or nothing |

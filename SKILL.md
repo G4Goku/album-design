@@ -16,6 +16,7 @@ First use on a computer: `cd S && npm install && node scripts/setup.mjs`. Needs 
 - Never invent names, dates, places or quotes attributed to someone. Ask, or leave the text out.
 - Do not send photos to any other service.
 - Stop at both checkpoints and wait for the user's answer.
+- **The centre rule.** An open spread is two pages with a fold at x = 50. Every photo stays completely on one page. The only exception is a creative overlap: a soft backdrop (black and white, faded or faint) may cross the fold when a sharp photo is stacked on it and that photo stays on its own page. No face on the fold, ever. The check blocks export on this; never work around it.
 - Look at every spread you render. Passing the checks does not make a spread good.
 
 ## Workflow
@@ -50,14 +51,15 @@ Read `references/style-guide.md`, `references/layouts.md` and `references/typogr
 2. Make spreads in `work/spreads/`, named `00-cover`, `01`, `02` ... `99-cover-back`. Start from a layout or compose your own:
    `node S/scripts/layouts.mjs list --photos 3`
    `node S/scripts/layouts.mjs use hero-facing-frame --album <album> --spread 05 --ids P0012,P0044 --text "Title|Line"`
-3. Give at least a quarter of the spreads a composition of your own (`"layout":"custom"`), and do not repeat a layout within five spreads.
+3. Aim for 4 to 7 photos on most spreads, and stack photos (overlap them) on about a third of the spreads; start from the `stack` group. Keep some quiet spreads of 1 or 2 photos so the full ones have effect.
+4. Give at least a quarter of the spreads a composition of your own (`"layout":"custom"`), and do not repeat a layout within five spreads.
 
 ### 6. Render, look, fix
 - `node S/scripts/render.mjs <album> --only 01,02,03,04` then view each JPG in `preview/spreads/`. Add `--guides` to see the safe area and fold.
 - `node S/scripts/check.mjs <album>`; fix every ERROR, and judge every WARN by eye.
 - Score each spread 1 to 5 on: clear hero, emotion, breathing space, light and colour harmony, surprise. Redo anything under 4 in any of them. Then view the whole album in order and fix rhythm.
 
-Checks cannot see: a face cut by a curved, arch or circle mask; two photos of the same pose; clashing colour; a pose that looks out of the page. Look for these yourself.
+Checks cannot see: a stacked photo that hides hands, jewellery or a ritual object (they only protect faces); a face cut by a curved, arch or circle mask; two photos of the same pose; clashing colour; a pose that looks out of the page. Look for these yourself.
 
 ### 7. CHECKPOINT 2
 `render.mjs <album> --pdf` writes the preview PDF. Tell the user where it is, the idea behind the design in two or three sentences, and any warnings that remain. Take changes by spread number, re-render those, and wait for approval.

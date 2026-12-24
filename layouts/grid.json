@@ -1,5 +1,5 @@
 [
  {"name":"grid-quote-tile","use":"Eight photos around one colour tile with a quote; alternate colour and black and white","layers":[{"kind":"grid","box":[0,0,50,100],"rows":[3,3,3],"gap":0,"cells":{"1":{"bw":true},"3":{"bw":true},"4":{"kind":"rect","color":"deep"},"5":{"bw":true},"7":{"bw":true}}},{"kind":"text","box":[18.5,36,13,28],"text":"A short line that belongs to this day.","font":"body","size":13,"color":"#ffffff","align":"center","valign":"middle","leading":1.6},{"kind":"photo","box":[50,0,50,100],"pad":[1.4,1.1,1.4,1.1]}]},
- {"name":"grid-hero-left","use":"One big photo with a column of three, all in one block","layers":[{"kind":"photo","box":[0,0,58,100],"pad":[0.9,0.9,0.03,0.9]},{"kind":"grid","box":[58,0,42,100],"rows":[1,1,1],"gap":0.06,"pad":[0.03,0.9,0.9,0.9]}]},
+ {"name":"grid-hero-left","use":"Hero framed on the left page, a block of three on the right","layers":[{"kind":"photo","box":[0,0,50,100],"pad":[0.9,0.9,0.5,0.9]},{"kind":"grid","box":[50,0,50,100],"rows":[1,2],"gap":0.06,"pad":[0.5,0.9,0.9,0.9],"rowHeights":[1.3,1]}]},
  {"name":"grid-details","use":"Decor, jewellery and small things as a calm palette of details","layers":[{"kind":"grid","box":[0,0,50,100],"rows":[[2,1],[1,2]],"gap":0.08,"pad":[1,1,1,1],"cropOK":true},{"kind":"photo","box":[50,0,50,100],"cropOK":true}]}
 ]

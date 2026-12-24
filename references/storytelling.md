@@ -14,11 +14,11 @@ Couple portraits may leave strict time order: use them as pauses between busy ev
 ## Rhythm
 
 - Open quiet, close quiet. The last spread should feel like leaving.
-- After two busy spreads (6 photos or more) comes a quiet one (1 or 2 photos).
+- After two busy spreads (7 photos or more) comes a quiet one (1 or 2 photos).
 - Each event: opener, build, peak on the largest photo, release.
 - Give the peak ritual (thali, minnu, nikah) a hero spread and the step-by-step frames next to it.
 - Guide for a full wedding of 25 to 30 spreads: couple session 4 to 6, pre-wedding event 3 to 5, getting ready 2 to 3, ceremony 6 to 8, family 4 to 6, reception 3 to 5. Follow the photos when they disagree.
-- Typical load: 1 to 5 photos per spread, 8 to 18 only for family stages, dance or food.
+- Typical load: 4 to 7 photos per spread, often stacked. Quiet spreads 1 to 3. Family stages, dance and food 8 to 18. An album average under 4 raises a warning.
 
 ## Choosing photos
 

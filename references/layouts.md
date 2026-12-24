@@ -1,17 +1,42 @@
 # Layouts
 
-Contents: choosing, inventing, layer reference.
+Contents: centre rule, stacking, choosing, inventing, layer reference.
+
+## The centre rule
+
+The fold is at x = 50. A photo's box ends at or before 50, or starts at or after 50. This includes every cell of a grid: give each page its own grid. Three equal photos in a row always put one on the fold, so use two per page, or three on one page.
+
+**Creative overlap, the one exception.** All of these must hold, and the check tests them:
+1. The crossing photo has `"backdrop": true` and is soft: `bw`, `fade`, or `opacity` 0.6 or less.
+2. At least one sharp photo is stacked on it, and that photo stays on one page.
+3. No face of the backdrop is on or near the fold.
+
+Best backdrops: hands, a sleeve, a border, jewellery, sky, foliage. Bright, simple photos work; dark ones turn to flat grey. If the subject is not a face but blurred bystanders are detected, look at it, then add `"detail": true`.
+
+Colour blocks may cross the fold. A single photo across the whole spread is not used, even without people.
+
+## Stacking
+
+Stacking shows more photos without shrinking them all. Rules:
+- Three depths at most: backdrop, main photo, small photo on top.
+- Overlap at corners or edges, by 10 to 25 percent of the smaller photo. Cover only quiet areas, never faces, hands, jewellery or the lamp.
+- Photos on top get a thin mat (`mat` 0.07 to 0.12); photos underneath do not.
+- Vary size clearly: large, medium, small. Same event and same light within one stack.
+- Leave one side of each page open, so the stack looks placed and not scattered. No tilting, no shadows.
+
+Starters: stack-soft-crossing, stack-soft-crossing-5, stack-cascade, stack-corner-insets, stack-ghost-wall, stack-river, stack-hero-and-five, stack-mosaic-crown, stack-field-ladder.
 
 ## Choosing
 
-`layouts.mjs list [--photos N] [--group NAME]` shows all starters with their purpose. Groups: cover, opener, hero, pair, sequence, grid, panorama, shape, family, type, closing.
+`layouts.mjs list [--photos N] [--group NAME]` shows all starters with their purpose. Groups: cover, opener, hero, stack, pair, sequence, grid, panorama, shape, family, type, closing.
 
 | Moment | Try |
 |---|---|
-| New event | opener-title-hero, opener-colour-field, opener-panorama |
-| One unforgettable frame | hero-two-thirds, hero-cinema, opener-panorama |
+| New event | opener-title-hero, opener-colour-field, opener-soft-panorama |
+| One unforgettable frame | hero-facing-frame, hero-page-stack, hero-cinema |
+| Many good photos of one moment | stack-cascade, stack-river, stack-hero-and-five, stack-mosaic-crown |
 | Portraits | hero-facing-frame, pair-full, pair-offset, hero-deep-mat |
-| Ritual in steps | seq-film-band, seq-triptych, grid-hero-left |
+| Ritual in steps | seq-film-band, seq-quartet, grid-hero-left |
 | Couple playing, walking, dancing | seq-four-columns, seq-steps, shape-sweep |
 | Decor, jewellery, food | grid-details, pano-stack |
 | Family stage | family-lead, family-wall-12, family-wall-18, family-two-big |
@@ -40,7 +65,7 @@ A spread file: `{"type":"spread","layout":"custom","bg":"soft","layers":[...]}`.
 
 | kind | fields |
 |---|---|
-| `photo` | `id`, `box`, `pad`, `focus` [x,y] 0 to 1 in the photo, `zoom` 1+, `bw`, `opacity` (under 0.5 counts as a ghost), `radius` in, `mat` in + `matColor`, `fade` {side,size} or a list, `mask` `circle` `ellipse` `arch` or an SVG path in a 100x100 space, `tone` {brightness,saturation} |
+| `photo` | `id`, `box`, `pad`, `focus` [x,y] 0 to 1 in the photo, `zoom` 1+, `bw`, `opacity` (under 0.5 counts as a ghost), `radius` in, `mat` in + `matColor`, `fade` {side,size} or a list, `mask` `circle` `ellipse` `arch` or an SVG path in a 100x100 space, `tone` {brightness,saturation}, `backdrop` and `detail` (see the centre rule) |
 | `grid` | `box`, `pad`, `rows` [3,3] or weights [[2,1],[1,2]], `rowHeights`, `gap` in, `ids`, `fit:"justified"` to size cells by photo shape (use for groups), `cells` {"4":{...}} to change one cell |
 | `rect` | `box`, `color`, `opacity`, `radius`, `mask` |
 | `frame` | `box`, `pad`, `color`, `weight` pt, `radius` in |
