@@ -61,20 +61,22 @@ A framed photo lying on another framed photo is not the studio's taste. Never ca
 
 `layouts.mjs list [--photos N] [--group NAME]` shows all starters with their purpose; add `--pattern NAME` to search by idea. Start with the `studio-` groups, which are real leaves from the studio's albums, then `tile`, `band`, `column` and `portrait`. Others: cover (only if asked for), hero, pair, sequence, grid, panorama, family, shape, type, crossing, overlap; and `child`, `rite`, `gather` for other functions.
 
+On wide pages (30x12, 32x12) look at the `b` layouts first, on tall ones (24x16, 24x15) at the `a` layouts.
+
 | Moment | Try |
 |---|---|
-| First leaf of an event | a07-field-ghost-band, a11-steps-word-gap, a43-venue-story, caption-place, portrait-set, tile-frame-tall-three, hero-facing-frame |
-| Couple session | scene-rounded-pair, scene-melts-to-paper, scene-half-and-stairs, a02-pale-page-block, a03-hang-under, a04-ghost-strip-tall, a05-corner-drift, a44-same-pose-two-scales, a56-couple-foot, col-two-and-full, col-full-and-pair, portrait-set, seq-four-columns, strip-foot-columns, field-half |
-| Bride, groom | scene-giant-portrait, a06-ghost-crown, a27-portrait-steps, a33-portrait-band, a42-window-word, a57-bride-hang, portrait-set, portrait-tint-names, portrait-tint-four, portrait-groom, col-squares |
-| Getting ready, home, prayer | a28-hanging-family, a32-lamp-and-offerings, tile-frame-six, tile-inset-cell, tile-masonry, col-tall-mat-tall |
-| Arrival, car, entry | a45-field-inserts, a58-homecoming, col-dense-car, col-rhythm-framed-full, tile-col-and-hero |
-| Ritual in steps | a34-pinwheel-motif, a35-checkerboard, a36-ritual-two-and-one, a37-eyes-above, a46-lamp-between, a47-two-towers, strip-ritual, strip-rows, tile-seven-and-hero, tile-square-and-band, band-small-to-large, field-four-steps |
-| Offerings, blessings, sweets | a13-quilt-and-aside, a14-staircase, a50-feeding-rows, tile-nine-and-hero, tile-step-up, tile-steps-dense |
-| One unforgettable frame | a09-melt-down, a25-two-moods, scene-alone, scene-melts-to-colour, a39-far-and-near, a52-breath, hero-facing-frame, hero-deep-mat, pair-half-and-half |
-| Close family | a10-frame-and-tower, a12-low-high, a23-one-tile-up, a38-shared-joint, a40-sink-group, a48-stage-from-behind, a49-wide-wall, caption-under, tile-groups-four, tile-lead-three, tile-two-frames, tile-offset-columns, band-altar |
-| Friends, dance, games | a08-groups-and-portrait, a17-hugs-many, a19-pinwheel-micro, a24-dance-steps, a26-frame-tower-friends, a29-hero-corner, a41-glance-and-pair |
-| Farewell | a59-farewell |
-| Stage families | a20-shifting-joints, a21-families-line, a31-two-ladders, a51-families-dense, a53-roof-and-rooms, a54-roof-uneven, tile-mirror-mosaic, tile-interlock, family-wall-12, family-wall-18 |
+| First leaf of an event | b16-tinted-columns, b37-decor-wide-gaps, a07-field-ghost-band, a11-steps-word-gap, a43-venue-story, caption-place, portrait-set, tile-frame-tall-three, hero-facing-frame |
+| Couple session | b02-touching-couple, b03-slits-on-colour, b04-touching-pair-and-full, b32-touching-pair-framed-full, b35-touching-and-rounded, b40-frame-and-film, b42-small-pair-two-giants, b43-film-four, scene-rounded-pair, scene-melts-to-paper, scene-half-and-stairs, a02-pale-page-block, a03-hang-under, a04-ghost-strip-tall, a05-corner-drift, a44-same-pose-two-scales, a56-couple-foot, col-two-and-full, col-full-and-pair, portrait-set, seq-four-columns, strip-foot-columns, field-half |
+| Bride, groom | b05-detail-melts-across, b13-calm-photo-carries-pair, b15-rounded-on-colour, b36-scene-with-slits, scene-giant-portrait, a06-ghost-crown, a27-portrait-steps, a33-portrait-band, a42-window-word, a57-bride-hang, portrait-set, portrait-tint-names, portrait-tint-four, portrait-groom, col-squares |
+| Getting ready, home, prayer | b06-full-and-framed-columns, b07-lead-and-seven, b09-contact-strip-steps, a28-hanging-family, a32-lamp-and-offerings, tile-frame-six, tile-inset-cell, tile-masonry, col-tall-mat-tall |
+| Arrival, car, entry | b10-broken-cell, b21-crowd-and-four, a45-field-inserts, a58-homecoming, col-dense-car, col-rhythm-framed-full, tile-col-and-hero |
+| Ritual in steps | b17-edge-strip-pinwheel, b18-three-beats-portrait, b19-words-in-strip, b20-four-in-a-band, b22-hand-strip-across, b23-inset-corner-weighted-four, a34-pinwheel-motif, a35-checkerboard, a36-ritual-two-and-one, a37-eyes-above, a46-lamp-between, a47-two-towers, strip-ritual, strip-rows, tile-seven-and-hero, tile-square-and-band, band-small-to-large, field-four-steps |
+| Offerings, blessings, sweets | b11-rows-and-tall-lead, b12-same-frame-two-grids, b14-column-rhythm, a13-quilt-and-aside, a14-staircase, a50-feeding-rows, tile-nine-and-hero, tile-step-up, tile-steps-dense |
+| One unforgettable frame | b08-three-and-breath, b47-colour-on-grey-scene, a09-melt-down, a25-two-moods, scene-alone, scene-melts-to-colour, a39-far-and-near, a52-breath, hero-facing-frame, hero-deep-mat, pair-half-and-half |
+| Close family | b24-split-heights-and-group, b25-large-and-edge-pair, b39-group-on-dark, b41-grid-and-side-column, a10-frame-and-tower, a12-low-high, a23-one-tile-up, a38-shared-joint, a40-sink-group, a48-stage-from-behind, a49-wide-wall, caption-under, tile-groups-four, tile-lead-three, tile-two-frames, tile-offset-columns, band-altar |
+| Friends, dance, games | b38-cake-and-crowd, b45-guest-clusters, b46-hanging-clusters-band, a08-groups-and-portrait, a17-hugs-many, a19-pinwheel-micro, a24-dance-steps, a26-frame-tower-friends, a29-hero-corner, a41-glance-and-pair |
+| Farewell, homecoming | b33-full-five-framed-seven, b34-nine-and-eleven, a59-farewell |
+| Stage families | b26-mirrored-fours, b27-small-column-tall-right, b28-nine-and-four, b29-two-bands-inset-heart, b30-five-and-eight, b31-full-eight-framed-eight, b44-column-off-and-frame, a20-shifting-joints, a21-families-line, a31-two-ladders, a51-families-dense, a53-roof-and-rooms, a54-roof-uneven, tile-mirror-mosaic, tile-interlock, family-wall-12, family-wall-18 |
 | A great place: temple, pond, beach, hall | scene-alone, scene-letterbox, scene-roof, scene-film-strip, scene-window |
 | Decor, jewellery, food | grid-details, strip-thin-details, strip-three-bands |
 | Pause, text | portrait-text-column, pair-half-and-half |

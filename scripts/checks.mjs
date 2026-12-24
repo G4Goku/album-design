@@ -62,7 +62,7 @@ export async function checkAlbum(album, spreads, { whole = true } = {}) {
       }
     }
     areas.sort((p, q) => q - p);
-    if (areas.length > 1 && areas[0] < areas[1] * 1.4 && !/grid|family|sequence|seq|pair|tile|quilt|checker|foot|twin/.test(`${s.layout} ${s.group || ''} ${s.tags || ''} ${s.pattern || ''}`)) w('no-hero', `largest photo is only ${(areas[0] / areas[1]).toFixed(1)}x the next; no clear hero`);
+    if (areas.length > 1 && areas[0] < areas[1] * 1.4 && !/grid|family|sequence|seq|pair|tile|quilt|checker|foot|twin|band|touching|mirror/.test(`${s.layout} ${s.group || ''} ${s.tags || ''} ${s.pattern || ''}`)) w('no-hero', `largest photo is only ${(areas[0] / areas[1]).toFixed(1)}x the next; no clear hero`);
   });
   for (const [id, u] of used) u.sort((p, q) => p.s.localeCompare(q.s)); for (const [id, u] of used) if (u.length > 1) add(u.at(-1).s, u.slice(1).every(x => x.repeat) || u.filter(x => !x.repeat).length <= 1 ? 'warn' : 'error', 'photo-repeated', `${id} is used ${u.length} times (spreads ${u.map(x => x.s).join(', ')})`);
   if (whole) {
