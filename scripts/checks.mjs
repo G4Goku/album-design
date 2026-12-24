@@ -13,12 +13,12 @@ export async function checkAlbum(album, spreads, { whole = true } = {}) {
     const { page, layers: L } = r.resolved, mid = page.w / 2, areas = [];
     for (const [i, l] of L.entries()) {
       if (l.kind === 'photo') {
-        // Centre rule: a photo belongs to one page. Only a soft backdrop with a photo stacked on it may cross the fold.
-        const spans = b => b.x < mid - 0.03 && b.x + b.w > mid + 0.03, crosses = !isCover(s) && spans(l.at), name = l.id || 'slot ' + (l.slot ?? '?');
+        // Centre rule: a photo belongs to one page. Only a designed, soft crossing may pass over the fold.
+        const crosses = !isCover(s) && l.at.x < mid - 0.03 && l.at.x + l.at.w > mid + 0.03, name = l.id || 'slot ' + (l.slot ?? '?');
         if (crosses) {
-          const soft = l.fade || l.bw || (l.opacity ?? 1) <= 0.6, on = L.slice(i + 1).some(t => t.kind === 'photo' && !isGhost(t) && !spans(t.at) && over(l.at, t.at) >= 0.15 * t.at.w * t.at.h);
+          const bleeds = l.at.x <= 0 || l.at.y <= 0 || l.at.x + l.at.w >= page.w || l.at.y + l.at.h >= page.h;
           if (!l.backdrop) e('photo-fold', `${name} crosses the centre of the spread; keep it on one page`);
-          else if (!soft || !on) e('photo-fold', `${name} is marked backdrop but ${!soft ? 'is not soft (use bw, fade or opacity 0.6 or less)' : 'has no photo stacked on it'}`);
+          else if (!(l.fade || (l.opacity ?? 1) <= 0.6 || (l.bw && (l.mask || bleeds)))) e('photo-fold', `${name} is a plain photo sitting on the centre; a crossing must fade, be faint, or be a black and white shape or band that runs off the page`);
         }
         const p = album.photos[l.id]; if (!p) { e('empty-slot', l.id ? `photo ${l.id} is not in the index` : `slot ${l.slot ?? '?'} has no photo`); continue; }
         used.set(l.id, [...(used.get(l.id) || []), { s: s.id, repeat: !!l.allowRepeat }]);

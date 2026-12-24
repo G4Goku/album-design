@@ -16,7 +16,7 @@ First use on a computer: `cd S && npm install && node scripts/setup.mjs`. Needs 
 - Never invent names, dates, places or quotes attributed to someone. Ask, or leave the text out.
 - Do not send photos to any other service.
 - Stop at both checkpoints and wait for the user's answer.
-- **The centre rule.** An open spread is two pages with a fold at x = 50. Every photo stays completely on one page. The only exception is a creative overlap: a soft backdrop (black and white, faded or faint) may cross the fold when a sharp photo is stacked on it and that photo stays on its own page. No face on the fold, ever. The check blocks export on this; never work around it.
+- **The centre rule.** An open spread is two pages with a fold at x = 50. Every photo stays completely on one page. The exception is a designed crossing: something soft (faded, faint, or a black and white shape or band) that travels over the fold as the idea of the spread. Invent these freely and vary them; do not copy one recipe. The middle stays calm and sharp photos keep to their own page. No face on the fold, ever. The check blocks export on this; never work around it.
 - Look at every spread you render. Passing the checks does not make a spread good.
 
 ## Workflow

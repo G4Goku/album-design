@@ -6,12 +6,16 @@ Contents: centre rule, stacking, choosing, inventing, layer reference.
 
 The fold is at x = 50. A photo's box ends at or before 50, or starts at or after 50. This includes every cell of a grid: give each page its own grid. Three equal photos in a row always put one on the fold, so use two per page, or three on one page.
 
-**Creative overlap, the one exception.** All of these must hold, and the check tests them:
-1. The crossing photo has `"backdrop": true` and is soft: `bw`, `fade`, or `opacity` 0.6 or less.
-2. At least one sharp photo is stacked on it, and that photo stays on one page.
-3. No face of the backdrop is on or near the fold.
+**The exception: a designed crossing.** Something soft may travel over the fold when the crossing is itself the idea. There is no fixed recipe: invent a new one for each album. What must hold:
+1. The crossing photo has `"backdrop": true` and is soft: it fades, is faint (`opacity` 0.6 or less), or is a black and white shape or band that runs off the page. A plain framed photo on the centre is never a crossing, even in black and white.
+2. The middle stays calm. No sharp main photo and no face, hand gesture or ritual object there.
+3. Everything sharp keeps to its own page. A photo stacked on the crossing is welcome, not required.
 
-Best backdrops: hands, a sleeve, a border, jewellery, sky, foliage. Bright, simple photos work; dark ones turn to flat grey. If the subject is not a face but blurred bystanders are detected, look at it, then add `"detail": true`.
+Ways to cross, as a start: two photos melting into each other (cross-melt), a ribbon of cloth or garland (cross-ribbon), a halo (cross-halo), a ground line of detail (cross-ground), sky or sea fading down (cross-horizon), a hand drifting over with a photo on top (stack-soft-crossing). Others to invent: a saree border as a band, a veil or smoke, an arch shadow, a garland curve, reflections, a faint map of temple steps.
+
+Use a crossing on about one spread in five, and do not repeat the same idea in one album.
+
+Best sources: hands, cloth, borders, jewellery, sky, foliage. Bright, simple photos work; dark ones turn to flat grey. If the subject is not a face but blurred bystanders are detected, look at it, then add `"detail": true`.
 
 Colour blocks may cross the fold. A single photo across the whole spread is not used, even without people.
 
@@ -28,7 +32,7 @@ Starters: stack-soft-crossing, stack-soft-crossing-5, stack-cascade, stack-corne
 
 ## Choosing
 
-`layouts.mjs list [--photos N] [--group NAME]` shows all starters with their purpose. Groups: cover, opener, hero, stack, pair, sequence, grid, panorama, shape, family, type, closing.
+`layouts.mjs list [--photos N] [--group NAME]` shows all starters with their purpose. Groups: cover, opener, hero, stack, crossing, pair, sequence, grid, panorama, shape, family, type, closing.
 
 | Moment | Try |
 |---|---|
