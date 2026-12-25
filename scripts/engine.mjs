@@ -133,7 +133,7 @@ export async function renderLayers(album, spread, dpi) {
       left = px(l.at.x); top = px(l.at.y); w = px(l.at.x + l.at.w) - left; h = px(l.at.y + l.at.h) - top;
       if (w < 1 || h < 1) throw new Error(`Spread ${spread.id}: a ${l.kind} layer has no size. Check box and pad.`);
       data = l.kind === 'photo' ? await photoLayer(album, l, w, h, dpi) : await sharp(Buffer.from(shapeSVG(l, w, h, dpi))).resize(w, h, { fit: 'fill' }).toColourspace('srgb').ensureAlpha().raw().toBuffer();
-      if (l.kind === 'rect' && l.fade) data = await sharp(data, { raw: { width: w, height: h, channels: 4 } }).composite([{ input: maskSVG({ fade: l.fade }, w, h, dpi), blend: 'dest-in' }]).raw().toBuffer(); // a shade
+      if (l.kind === 'rect' && (l.fade || l.corners)) data = await sharp(data, { raw: { width: w, height: h, channels: 4 } }).composite([{ input: maskSVG({ fade: l.fade, corners: l.corners }, w, h, dpi), blend: 'dest-in' }]).raw().toBuffer(); // a shade or cut corners
     }
     // clip to canvas
     const x0 = Math.max(0, left), y0 = Math.max(0, top), x1 = Math.min(W, left + w), y1 = Math.min(H, top + h);
